@@ -13,7 +13,10 @@ const LINKS = [
   { to: '/', end: true, label: 'Home' },
   { to: '/productie', label: 'Productie' },
   { to: '/winkels-en-restaurants', label: 'Verkooppunten' },
-  { to: '/reviews', label: 'Reviews' },
+  {
+    to: '/reviews', label: 'Reviews',
+    children: [{ to: '/around-the-world', label: 'Around The World' }],
+  },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -40,9 +43,20 @@ export function SiteNav() {
       <nav className="nav">
         <NavLink to="/" className="nav__word" onClick={closeMenu}>Sappie Limoncello<span className="drop">.</span></NavLink>
         <div className="nav__right">
-          {LINKS.map((link) => (
+          {LINKS.map((link) => (link.children ? (
+            <div key={link.to} className="nav__sub">
+              <NavLink to={link.to} end={link.end} className={navLinkClass}>
+                {link.label} <ChevronDown size={12} className="nav__sub-chevron" />
+              </NavLink>
+              <div className="nav__sub-menu">
+                {link.children.map((child) => (
+                  <NavLink key={child.to} to={child.to} className="nav__sub-link">{child.label}</NavLink>
+                ))}
+              </div>
+            </div>
+          ) : (
             <NavLink key={link.to} to={link.to} end={link.end} className={navLinkClass}>{link.label}</NavLink>
-          ))}
+          )))}
           <button
             type="button"
             className="nav__burger"
@@ -65,7 +79,7 @@ export function SiteNav() {
       </nav>
       {menuOpen && (
         <div className="nav__mobile">
-          {LINKS.map((link) => (
+          {LINKS.flatMap((link) => [link, ...(link.children || [])]).map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={mobileLinkClass} onClick={closeMenu}>{link.label}</NavLink>
           ))}
           <NavLink to="/siroop-bestellen" className={mobileLinkClass} onClick={closeMenu}>Siroop</NavLink>

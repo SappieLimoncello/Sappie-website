@@ -35,12 +35,12 @@ const PRERENDER_ROUTES = [
   '/siroop-bestellen',
   '/algemene-voorwaarden',
   '/privacy-statement',
+  '/around-the-world',
 ];
 
 // Route -> reden waarom die bewust geen platte HTML krijgt.
 const EXCLUDED_ROUTES = {
   '/welkom': 'redirect naar /welkom-bij-sappie, geen eigen inhoud',
-  '/around-the-world': 'nog niet in het menu, bewust nog niet vindbaar voor crawlers',
   '/sirooptestomgeving': 'tijdelijke testomgeving om te delen, bewust niet vindbaar voor crawlers',
 };
 

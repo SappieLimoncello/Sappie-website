@@ -68,6 +68,38 @@ a { color: inherit; text-decoration: none; }
 }
 .nav__order-link:hover { filter: brightness(0.94); }
 @media (max-width: 760px) { .nav__link { display: none; } }
+/* ---- Nav: uitklapmenu onder een gewone link (bijv. Productie) ----
+   Zelfde opzet als het Bestellen-menu: losse blokjes met schaduw, geen rand. */
+.nav__sub { position: relative; display: inline-flex; align-items: center; }
+.nav__sub > .nav__link { display: inline-flex; align-items: center; gap: 0.3rem; }
+.nav__sub-chevron { transition: transform 140ms ease; }
+.nav__sub:hover .nav__sub-chevron { transform: rotate(180deg); }
+.nav__sub-menu {
+  position: absolute; top: 100%; left: 50%;
+  padding-top: 0.9rem;
+  display: flex; flex-direction: column; gap: 0.4rem;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms ease;
+  z-index: 20;
+}
+.nav__sub:hover .nav__sub-menu,
+.nav__sub:focus-within .nav__sub-menu {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+}
+.nav__sub-link {
+  display: block; padding: 0.65rem 1.3rem; white-space: nowrap; text-align: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--warm-wit); background: var(--sappie-sage); text-decoration: none;
+  border-radius: 0; box-shadow: 0 2px 6px rgba(58,62,44,0.22);
+  transition: color 140ms ease, filter 140ms ease;
+}
+.nav__sub-link:hover { color: var(--citroengeel); filter: brightness(0.96); }
+/* Homepage: balk is daar wit, dus de blokjes ook (zelfde kleuren als de links). */
+.nav-float--home .nav__sub-link { background: var(--warm-wit); color: var(--olijf-zwart); }
+.nav-float--home .nav__sub-link:hover { color: var(--utrecht-rood); filter: none; }
+@media (max-width: 760px) { .nav__sub { display: none; } }
 
 /* ---- Nav: mobile hamburger ---- */
 .nav__burger {

@@ -20,7 +20,7 @@ const HEADLINES = [
 ];
 const HEADLINE_INTERVAL = 4000;
 
-const LEMON_COUNT_TARGET = 1735;
+const LEMON_COUNT_TARGET = 2410;
 const LEMON_COUNT_DURATION = 6000;
 
 function LemonCounterPanel() {
@@ -199,7 +199,9 @@ function VariantWerf() {
             <div className="prod__body prod__body--geel">
               <h3 className="prod__name">Klein Sappie <span className="prod__ml">- 100ml</span></h3>
               <p className="prod__text">De kleinste van onze flesjes, ideaal voor in cadeau- of kerstpakketten.</p>
-              <p className="prod__price">&euro;5,50</p>            </div>
+              <p className="prod__price">&euro;5,50</p>
+              <p className="prod__vat">(exclusief BTW)</p>
+            </div>
           </Link>
           <Link to="/bestellen" className="prod prod--blauw">
             <div className="prod__photo">
@@ -209,7 +211,9 @@ function VariantWerf() {
             <div className="prod__body prod__body--blauw">
               <h3 className="prod__name">Klassiek Sappie <span className="prod__ml">- 500ml</span></h3>
               <p className="prod__text">Onze klassieke halve liter fles, zoals verkrijgbaar bij de winkels en slijterijen.</p>
-              <p className="prod__price">&euro;18,50</p>            </div>
+              <p className="prod__price">&euro;18,50</p>
+              <p className="prod__vat">(exclusief BTW)</p>
+            </div>
           </Link>
           <Link to="/bestellen" className="prod prod--sage">
             <div className="prod__photo">
@@ -218,7 +222,9 @@ function VariantWerf() {
             <div className="prod__body prod__body--sage">
               <h3 className="prod__name">Groot Sappie <span className="prod__ml">- 1000ml</span></h3>
               <p className="prod__text">Een liter Sappie, voor jezelf of om uit te delen aan vrienden en familie.</p>
-              <p className="prod__price">&euro;32,95</p>            </div>
+              <p className="prod__price">&euro;32,95</p>
+              <p className="prod__vat">(exclusief BTW)</p>
+            </div>
           </Link>
         </div>
       </section>

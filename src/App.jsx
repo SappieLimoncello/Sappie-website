@@ -63,7 +63,7 @@ export default function App() {
           <Route path="/sirooptestomgeving" element={<SiroopBestellen testmodus />} />
           <Route path="/algemene-voorwaarden" element={<AlgemeneVoorwaarden />} />
           <Route path="/privacy-statement" element={<PrivacyStatement />} />
-          {/* Nog bewust niet in het menu: pas toevoegen aan SiteNav zodra dit live mag. */}
+          {/* Staat in SiteNav als uitklapitem onder Reviews. */}
           <Route path="/around-the-world" element={<AroundTheWorld />} />
         </Route>
       </Routes>

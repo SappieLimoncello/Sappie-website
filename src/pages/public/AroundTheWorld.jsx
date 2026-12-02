@@ -11,6 +11,7 @@ import domtuinUtrecht from '../../assets/photos/domtuin-utrecht.jpg';
 import whitbyAbbey from '../../assets/photos/whitby-abbey.jpg';
 import monteDeiCappuccini1 from '../../assets/photos/monte-dei-cappuccini-1.jpg';
 import monteDeiCappuccini2 from '../../assets/photos/monte-dei-cappuccini-2.jpg';
+import viaTuttiventi from '../../assets/photos/via-tuttiventi.jpg';
 import '../../styles/winkels.css';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
@@ -43,6 +44,14 @@ const WORLD_PHOTOS = [
     lng: 7.6975,
     photos: [monteDeiCappuccini1, monteDeiCappuccini2],
     caption: 'Ons Sappie geniet van het uitzicht over de Monte dei Cappuccini.',
+  },
+  {
+    id: 'via-tuttiventi',
+    place: 'Via Tuttiventi, Italië',
+    lat: 43.0569,
+    lng: 10.6081,
+    photos: [viaTuttiventi],
+    caption: 'Ons Uteregse Sappie tussen de bomen, op Italiaanse bodem.',
   },
 ];
 
