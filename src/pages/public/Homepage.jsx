@@ -146,7 +146,7 @@ function VariantWerf() {
           <h3 className="panel__title">Bereiding</h3>
           <div className="panel__body panel__body--wide">
             <p className="panel__text">
-              Sappie Limoncello wordt volledig met de hand gemaakt, wij schillen,
+              Sappie Limoncello wordt <Link to="/productie/">volledig met de hand gemaakt</Link>, wij schillen,
               bottelen, labelen &amp; bezorgen alles zelf! Zo garanderen we kwaliteit
               en blijven we persoonlijk betrokken bij ons product.
             </p>
@@ -158,7 +158,7 @@ function VariantWerf() {
           <div className="panel__body panel__body--wide">
             <p className="panel__text">
               Voor ons Sappie gebruiken wij slechts vier ingredi&euml;nten, zo houden we
-              het zo natuurlijk mogelijk! Amalficitroenen, suiker, alcohol &amp; water.
+              het zo natuurlijk mogelijk! <Link to="/productie/">Amalficitroenen</Link>, suiker, alcohol &amp; water.
             </p>
           </div>
         </div>
@@ -168,7 +168,7 @@ function VariantWerf() {
           <div className="panel__body panel__body--wide">
             <p className="panel__text">
               We proberen zo veel mogelijk van onze grondstoffen te gebruiken, zo
-              maken we van het citroensap heerlijke limonade!
+              maken we van het citroensap <Link to="/siroop-bestellen/">heerlijke limonade</Link>!
             </p>
           </div>
         </div>
@@ -179,6 +179,8 @@ function VariantWerf() {
             <p className="panel__text">
               Omdat je kiest voor lokale Uteregse ondernemers! Elke fles wordt
               door ons (Jesse &amp; Oscar) gemaakt, zonder fabriek of tussenpersonen.
+              <br />
+              <Link to="/reviews/">Lees wat anderen van Sappie vinden</Link>
             </p>
           </div>
         </div>
@@ -228,6 +230,9 @@ function VariantWerf() {
             </div>
           </Link>
         </div>
+        <p className="shop__intro shop__more">
+          <Link to="/welkom-bij-sappie/">Zo serveer je Sappie het lekkerst</Link>
+        </p>
       </section>
     </>
   );
