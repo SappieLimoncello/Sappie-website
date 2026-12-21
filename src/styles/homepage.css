@@ -315,7 +315,10 @@
   max-width: 74ch; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center;
   line-height: 1.62; color: var(--text-soft); font-weight: 500;
 }
-.shop__intro a { text-decoration: underline; }
+.shop__intro a,
+.panel__text a { text-decoration: underline; }
+/* Tekstlink onder de productkaarten: zelfde stijl als .shop__intro, ruimte erboven. */
+.shop__intro.shop__more { margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; }
 .shop__grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: clamp(1rem, 2.5vw, 1.75rem);
