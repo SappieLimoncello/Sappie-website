@@ -19,8 +19,8 @@ function PageHead() {
       </p>
       <div className="nf__links">
         <Link to="/" className="nf__btn nf__btn--primary">Naar de homepage</Link>
-        <Link to="/bestellen" className="nf__btn">Bestellen</Link>
-        <Link to="/contact" className="nf__btn">Contact</Link>
+        <Link to="/bestellen/" className="nf__btn">Bestellen</Link>
+        <Link to="/contact/" className="nf__btn">Contact</Link>
       </div>
     </header>
   );
@@ -34,9 +34,9 @@ function SiteFooter() {
           <p className="foot__word">Sappie Limoncello<span className="drop">.</span></p>
           <p className="foot__text foot__kvk">KVK 98649167<br className="foot__kvk-break" /><span className="foot__dot"> &bull; </span>BTW NL868584344B01</p>
           <div className="foot__legal">
-            <Link to="/algemene-voorwaarden" className="foot__legal-link">Algemene voorwaarden</Link>
+            <Link to="/algemene-voorwaarden/" className="foot__legal-link">Algemene voorwaarden</Link>
             <span className="foot__legal-sep">&bull;</span>
-            <Link to="/privacy-statement" className="foot__legal-link">Privacy statement</Link>
+            <Link to="/privacy-statement/" className="foot__legal-link">Privacy statement</Link>
           </div>
         </div>
         <div className="foot__col foot__col--contact">
@@ -48,10 +48,10 @@ function SiteFooter() {
         <div className="foot__col foot__col--menu">
           <p className="foot__col-title">Menu</p>
           <Link to="/" className="foot__link">Home</Link>
-          <Link to="/productie" className="foot__link">Productie</Link>
-          <Link to="/winkels-en-restaurants" className="foot__link">Verkooppunten</Link>
-          <Link to="/reviews" className="foot__link">Reviews</Link>
-          <Link to="/contact" className="foot__link">Contact</Link>
+          <Link to="/productie/" className="foot__link">Productie</Link>
+          <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/reviews/" className="foot__link">Reviews</Link>
+          <Link to="/contact/" className="foot__link">Contact</Link>
         </div>
         <div className="foot__col foot__col--social">
           <div className="foot__social-wrap">

@@ -213,7 +213,7 @@ function SiroopForm({ values, onChange, consent, onConsentChange }) {
           <input type="checkbox" className="consent__box" checked={consent.terms} onChange={(e) => onConsentChange('terms', e.target.checked)} />
           <span className="consent__text">
             Ik ga akkoord met de{' '}
-            <Link to="/algemene-voorwaarden" target="_blank" rel="noreferrer" className="consent__link" onClick={(e) => e.stopPropagation()}>algemene voorwaarden</Link>{' '}
+            <Link to="/algemene-voorwaarden/" target="_blank" rel="noreferrer" className="consent__link" onClick={(e) => e.stopPropagation()}>algemene voorwaarden</Link>{' '}
             van Sappie Limoncello*
           </span>
         </label>
@@ -221,7 +221,7 @@ function SiroopForm({ values, onChange, consent, onConsentChange }) {
           <input type="checkbox" className="consent__box" checked={consent.dataUse} onChange={(e) => onConsentChange('dataUse', e.target.checked)} />
           <span className="consent__text">
             Ik ga akkoord met het{' '}
-            <Link to="/privacy-statement" target="_blank" rel="noreferrer" className="consent__link" onClick={(e) => e.stopPropagation()}>privacy statement</Link>*
+            <Link to="/privacy-statement/" target="_blank" rel="noreferrer" className="consent__link" onClick={(e) => e.stopPropagation()}>privacy statement</Link>*
           </span>
         </label>
       </div>
@@ -237,9 +237,9 @@ function SiteFooter() {
           <p className="foot__word">Sappie Limoncello<span className="drop">.</span></p>
           <p className="foot__text foot__kvk">KVK 98649167<br className="foot__kvk-break" /><span className="foot__dot"> &bull; </span>BTW NL868584344B01</p>
           <div className="foot__legal">
-            <Link to="/algemene-voorwaarden" className="foot__legal-link">Algemene voorwaarden</Link>
+            <Link to="/algemene-voorwaarden/" className="foot__legal-link">Algemene voorwaarden</Link>
             <span className="foot__legal-sep">&bull;</span>
-            <Link to="/privacy-statement" className="foot__legal-link">Privacy statement</Link>
+            <Link to="/privacy-statement/" className="foot__legal-link">Privacy statement</Link>
           </div>
         </div>
         <div className="foot__col foot__col--contact">
@@ -251,10 +251,10 @@ function SiteFooter() {
         <div className="foot__col foot__col--menu">
           <p className="foot__col-title">Menu</p>
           <Link to="/" className="foot__link">Home</Link>
-          <Link to="/productie" className="foot__link">Productie</Link>
-          <Link to="/winkels-en-restaurants" className="foot__link">Verkooppunten</Link>
-          <Link to="/reviews" className="foot__link">Reviews</Link>
-          <Link to="/contact" className="foot__link">Contact</Link>
+          <Link to="/productie/" className="foot__link">Productie</Link>
+          <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/reviews/" className="foot__link">Reviews</Link>
+          <Link to="/contact/" className="foot__link">Contact</Link>
         </div>
         <div className="foot__col foot__col--social">
           <div className="foot__social-wrap">
@@ -285,7 +285,7 @@ export default function SiroopBestellen({ testmodus = false }) {
   } : {
     title: 'Sappie siroop | Limonadesiroop van Amalfi-citroenen',
     description: 'Onze limonadesiroop maken we van het sap van de citroenen die we voor de limoncello schillen, en hij is binnenkort te bestellen.',
-    path: '/siroop-bestellen',
+    path: '/siroop-bestellen/',
   });
   const [aantal, setAantal] = useState(0);
   const [formZichtbaar, setFormZichtbaar] = useState(false);

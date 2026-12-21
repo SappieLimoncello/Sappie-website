@@ -6,11 +6,11 @@ Sappie wordt gemaakt door Jesse & Oscar. Naast limoncello maakt Sappie ook een c
 
 ## Bestellen
 
-- [Limoncello bestellen](https://www.sappie-limoncello.nl/bestellen): rechtstreeks bestellen als bedrijf, levering op aanvraag
-- [Verkooppunten](https://www.sappie-limoncello.nl/winkels-en-restaurants): slijterijen en restaurants waar Sappie te koop is, met kaart
+- [Limoncello bestellen](https://www.sappie-limoncello.nl/bestellen/): rechtstreeks bestellen als bedrijf, levering op aanvraag
+- [Verkooppunten](https://www.sappie-limoncello.nl/winkels-en-restaurants/): slijterijen en restaurants waar Sappie te koop is, met kaart
 
 ## Meer over Sappie
 
-- [Productieproces](https://www.sappie-limoncello.nl/productie): hoe Sappie limoncello stap voor stap wordt gemaakt
-- [Reviews](https://www.sappie-limoncello.nl/reviews): meer dan 60 vijfsterrenreviews van klanten
-- [Contact](https://www.sappie-limoncello.nl/contact): contactformulier en directe contactgegevens
+- [Productieproces](https://www.sappie-limoncello.nl/productie/): hoe Sappie limoncello stap voor stap wordt gemaakt
+- [Reviews](https://www.sappie-limoncello.nl/reviews/): meer dan 60 vijfsterrenreviews van klanten
+- [Contact](https://www.sappie-limoncello.nl/contact/): contactformulier en directe contactgegevens

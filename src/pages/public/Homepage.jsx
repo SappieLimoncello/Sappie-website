@@ -98,12 +98,12 @@ function Hero() {
           </div>
           <div className="tiles-col">
             <div className="tiles">
-              <Link to="/bestellen" className="tile tile--mark tile--mark-geel">
+              <Link to="/bestellen/" className="tile tile--mark tile--mark-geel">
                 <img src={beeldmerk9} alt="" className="tile__bg" />
                 <span className="tile__text">Bestel<br />hier</span>
                 <span className="arr">&rarr;</span>
               </Link>
-              <Link to="/productie" className="tile tile--mark tile--mark-blauw">
+              <Link to="/productie/" className="tile tile--mark tile--mark-blauw">
                 <img src={beeldmerk8} alt="" className="tile__bg" />
                 <span className="tile__text">Ontdek<br />Sappie</span>
                 <span className="arr">&rarr;</span>
@@ -190,12 +190,12 @@ function VariantWerf() {
         <p className="shop__intro">
           Als ondernemer kun je onze limoncello direct kopen vanaf onze website. Klik op één
           van de onderstaande producten om naar de bestelpagina te gaan. Als particulier kun je
-          ons Sappie vinden bij een van onze verschillende <Link to="/winkels-en-restaurants">verkooppunten in Utrecht</Link>.
+          ons Sappie vinden bij een van onze verschillende <Link to="/winkels-en-restaurants/">verkooppunten in Utrecht</Link>.
         </p>
         <div className="shop__grid">
-          <Link to="/bestellen" className="prod prod--geel">
+          <Link to="/bestellen/" className="prod prod--geel">
             <div className="prod__photo">
-              <img src={productBottle} alt="Klein Sappie" className="prod__img" />
+              <img src={productBottle} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
             </div>
             <div className="prod__body prod__body--geel">
               <h3 className="prod__name">Klein Sappie <span className="prod__ml">- 100ml</span></h3>
@@ -204,10 +204,10 @@ function VariantWerf() {
               <p className="prod__vat">(exclusief BTW)</p>
             </div>
           </Link>
-          <Link to="/bestellen" className="prod prod--blauw">
+          <Link to="/bestellen/" className="prod prod--blauw">
             <div className="prod__photo">
-              <img src={productBottleKlassiek} alt="Klassiek Sappie" className="prod__img" />
-              <img src={iwsc93} alt="IWSC 93 punten, iwsc.net 2026" className="prod__badge" />
+              <img src={productBottleKlassiek} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
+              <img src={iwsc93} alt="IWSC 2026: 93 punten voor Sappie limoncello" className="prod__badge" />
             </div>
             <div className="prod__body prod__body--blauw">
               <h3 className="prod__name">Klassiek Sappie <span className="prod__ml">- 500ml</span></h3>
@@ -216,9 +216,9 @@ function VariantWerf() {
               <p className="prod__vat">(exclusief BTW)</p>
             </div>
           </Link>
-          <Link to="/bestellen" className="prod prod--sage">
+          <Link to="/bestellen/" className="prod prod--sage">
             <div className="prod__photo">
-              <img src={productBottle} alt="Groot Sappie" className="prod__img" />
+              <img src={productBottle} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
             </div>
             <div className="prod__body prod__body--sage">
               <h3 className="prod__name">Groot Sappie <span className="prod__ml">- 1000ml</span></h3>
@@ -236,8 +236,8 @@ function VariantWerf() {
 function MakersFoto() {
   return (
     <figure className="hp-story__photo">
-      <img src={iwsc93} alt="IWSC 93 punten, iwsc.net 2026" className="hp-story__badge" />
-      <img src={oscarEnJesseDomtuin} alt="Oscar &amp; Jesse in de Domtuin" className="hp-story__img" />
+      <img src={iwsc93} alt="IWSC 2026: 93 punten voor Sappie limoncello" className="hp-story__badge" />
+      <img src={oscarEnJesseDomtuin} alt="Oscar en Jesse, de makers van Sappie limoncello, in de Domtuin in Utrecht" className="hp-story__img" />
       <figcaption className="hp-story__cap">Oscar &amp; Jesse</figcaption>
     </figure>
   );
@@ -287,9 +287,9 @@ function SiteFooter() {
           <p className="foot__word">Sappie Limoncello<span className="drop">.</span></p>
           <p className="foot__text foot__kvk">KVK 98649167<br className="foot__kvk-break" /><span className="foot__dot"> &bull; </span>BTW NL868584344B01</p>
           <div className="foot__legal">
-            <Link to="/algemene-voorwaarden" className="foot__legal-link">Algemene voorwaarden</Link>
+            <Link to="/algemene-voorwaarden/" className="foot__legal-link">Algemene voorwaarden</Link>
             <span className="foot__legal-sep">&bull;</span>
-            <Link to="/privacy-statement" className="foot__legal-link">Privacy statement</Link>
+            <Link to="/privacy-statement/" className="foot__legal-link">Privacy statement</Link>
           </div>
         </div>
         <div className="foot__col foot__col--contact">
@@ -301,10 +301,10 @@ function SiteFooter() {
         <div className="foot__col foot__col--menu">
           <p className="foot__col-title">Menu</p>
           <Link to="/" className="foot__link">Home</Link>
-          <Link to="/productie" className="foot__link">Productie</Link>
-          <Link to="/winkels-en-restaurants" className="foot__link">Verkooppunten</Link>
-          <Link to="/reviews" className="foot__link">Reviews</Link>
-          <Link to="/contact" className="foot__link">Contact</Link>
+          <Link to="/productie/" className="foot__link">Productie</Link>
+          <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/reviews/" className="foot__link">Reviews</Link>
+          <Link to="/contact/" className="foot__link">Contact</Link>
         </div>
         <div className="foot__col foot__col--social">
           <div className="foot__social-wrap">

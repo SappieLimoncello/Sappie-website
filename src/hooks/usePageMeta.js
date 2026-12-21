@@ -29,7 +29,7 @@ function setCanonical(href) {
  * wijzen). scripts/prerender.mjs legt de head vast nadat deze hook gedraaid
  * heeft, zodat Google de juiste waarden al in de platte HTML ziet.
  *
- * path: het pad van de pagina zelf, bijv. '/reviews'. Laat weg bij noindex.
+ * path: het pad van de pagina zelf, bijv. '/reviews/' (met slash aan het eind). Laat weg bij noindex.
  * noindex: true voor pagina's die niet in Google horen (bijv. de 404-pagina).
  */
 export function usePageMeta({ title, description, path, noindex = false }) {
@@ -47,7 +47,9 @@ export function usePageMeta({ title, description, path, noindex = false }) {
     } else {
       document.head.querySelector('meta[name="robots"]')?.remove();
       if (path) {
-        const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+        // Altijd met slash aan het eind: Netlify serveert elke pagina als map
+        // (/reviews/index.html) en stuurt /reviews door naar /reviews/.
+        const url = `${SITE_URL}${path.replace(/\/*$/, '/')}`;
         setCanonical(url);
         setMeta('meta[property="og:url"]', 'property', 'og:url', url);
       }
