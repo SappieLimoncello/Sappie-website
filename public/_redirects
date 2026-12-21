@@ -2,7 +2,7 @@
 # dist/). Deze regels gelden alleen als er geen bestand is.
 
 # Oude adres van de welkomstpagina (staat op een fysieke QR-code).
-/welkom  /welkom-bij-sappie  301
+/welkom  /welkom-bij-sappie/  301
 
 # Echte routes zonder (of met mislukte) prerender: de app zelf laden.
 /                         /index.html  200

@@ -57,7 +57,7 @@ export default function App() {
           {/* Deze URL staat op een fysieke QR-code van de oude website — moet exact kloppen. */}
           <Route path="/welkom-bij-sappie" element={<Welkom />} />
           {/* Vorige interne route: laten doorverwijzen i.p.v. verwijderen. */}
-          <Route path="/welkom" element={<Navigate to="/welkom-bij-sappie" replace />} />
+          <Route path="/welkom" element={<Navigate to="/welkom-bij-sappie/" replace />} />
           <Route path="/siroop-bestellen" element={<SiroopBestellen />} />
           {/* Testomgeving om te delen: toont de volledige bestelflow terwijl
               /siroop-bestellen nog de "komt binnenkort"-melding houdt. */}

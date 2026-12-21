@@ -11,13 +11,13 @@ const mobileLinkClass = ({ isActive }) =>
 // een directe link, niet via de site-brede navigatie.
 const LINKS = [
   { to: '/', end: true, label: 'Home' },
-  { to: '/productie', label: 'Productie' },
-  { to: '/winkels-en-restaurants', label: 'Verkooppunten' },
+  { to: '/productie/', label: 'Productie' },
+  { to: '/winkels-en-restaurants/', label: 'Verkooppunten' },
   {
-    to: '/reviews', label: 'Reviews',
-    children: [{ to: '/around-the-world', label: 'Around The World' }],
+    to: '/reviews/', label: 'Reviews',
+    children: [{ to: '/around-the-world/', label: 'Around The World' }],
   },
-  { to: '/contact', label: 'Contact' },
+  { to: '/contact/', label: 'Contact' },
 ];
 
 export function SiteNav() {
@@ -71,8 +71,8 @@ export function SiteNav() {
               Bestellen <ChevronDown size={14} className="nav__order-chevron" />
             </button>
             <div className="nav__order-menu">
-              <NavLink to="/bestellen" className="nav__order-link">Limoncello</NavLink>
-              <NavLink to="/siroop-bestellen" className="nav__order-link">Siroop</NavLink>
+              <NavLink to="/bestellen/" className="nav__order-link">Limoncello</NavLink>
+              <NavLink to="/siroop-bestellen/" className="nav__order-link">Siroop</NavLink>
             </div>
           </div>
         </div>
@@ -82,8 +82,8 @@ export function SiteNav() {
           {LINKS.flatMap((link) => [link, ...(link.children || [])]).map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={mobileLinkClass} onClick={closeMenu}>{link.label}</NavLink>
           ))}
-          <NavLink to="/siroop-bestellen" className={mobileLinkClass} onClick={closeMenu}>Siroop</NavLink>
-          <NavLink to="/bestellen" className={mobileLinkClass} onClick={closeMenu}>Bestelformulier</NavLink>
+          <NavLink to="/siroop-bestellen/" className={mobileLinkClass} onClick={closeMenu}>Siroop</NavLink>
+          <NavLink to="/bestellen/" className={mobileLinkClass} onClick={closeMenu}>Bestelformulier</NavLink>
         </div>
       )}
     </div>
