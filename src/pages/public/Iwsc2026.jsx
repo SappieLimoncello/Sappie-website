@@ -2,27 +2,122 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
-import '../../styles/legal.css';
+import { useRandomMark } from '../../hooks/useRandomMark';
+import waxstempel from '../../assets/badges/sappie-waxstempel-olijfgroen.png';
+import '../../styles/reviews.css';
+import '../../styles/welkom.css';
+import '../../styles/productie.css';
+import '../../styles/homepage.css';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
-// Nieuwe pagina, nog ZONDER inhoud: pagina over de IWSC 2026-score van Sappie.
-// Titel, omschrijving en tekst zijn tijdelijk en worden later ingevuld.
-// Bewust niet in het hoofdmenu (SiteNav).
+// Pagina over de IWSC 2026-score van Sappie. Bewust niet in het hoofdmenu
+// (SiteNav). Bouwstenen hergebruikt van de rest van de site: paginakop
+// (.ph), tekst-en-polaroidindeling van de productiepagina (.prodtl/.tlstep,
+// productie.css) en gekleurde blokken (.stack/.panel).
+
+// Dezelfde productfoto als op de bestelpagina (fles in het groen).
+const productBottleKlassiek = '/images/product-bottle-klassiek.jpg';
+
+const IWSC_UITSLAG = 'https://www.iwsc.net/results/detail/173259/limoncello';
 
 function PageHead() {
+  const markColor = useRandomMark();
   return (
     <header className="ph ph--statement">
-      <h1 className="ph__title ph__title--big">Sappie bij de IWSC 2026</h1>
+      <span className="ph__eyebrow">IWSC 2026</span>
+      <h1 className="ph__title ph__title--big"><span className={`ph__mark ${markColor}`}>93 punten</span> voor Sappie!</h1>
+      <p className="ph__body ph__body--medium">
+        In 2026 deed Sappie mee aan de International Wine &amp; Spirit Competition. De jury
+        gaf ons 93 van de 100 punten. Hieronder lees je wat de IWSC is en wat deze score
+        voor ons betekent.
+      </p>
     </header>
   );
 }
 
-function Inhoud() {
+function StoryPhoto() {
   return (
-    <div className="legal">
-      <section className="legal__section">
-        <p><strong>[Inhoud volgt]</strong> Hier komt de tekst van deze pagina.</p>
-      </section>
+    <figure className="wc-story__photo wc-story__photo--polaroid wc-story__photo--geel prodpolaroid prodpolaroid--rechts prodpolaroid--foto">
+      <img src={waxstempel} alt="Sappie-waxstempel" className="wc-story__badge wc-story__badge--rechts" />
+      <img src={productBottleKlassiek} alt="Fles Sappie limoncello tussen verse citroenen" className="wc-story__img" />
+      <figcaption className="wc-story__cap"></figcaption>
+    </figure>
+  );
+}
+
+// Zelfde opbouw als een stap op de productiepagina: tekst links, polaroid
+// rechts (op mobiel de foto boven de tekst).
+function WatIsDeIwsc() {
+  return (
+    <ol className="prodtl prodtl--zigzag">
+      <li className="tlstep tlstep--bare is-even">
+        <div className="tlstep__card">
+          <div className="tlstep__textcol">
+            <div className="tlstep__body">
+              <p className="tlstep__p">
+                De IWSC (International Wine &amp; Spirit Competition) is een van de bekendste
+                internationale wedstrijden voor wijn en gedistilleerd. Elk jaar sturen makers uit
+                de hele wereld hun dranken in.
+              </p>
+              <p className="tlstep__p">
+                Een jury van vakmensen proeft alle dranken blind. Ze weten dus niet van welk merk
+                een glas is. Daarna krijgt elke drank een score van maximaal 100 punten.
+              </p>
+              {/* Letterlijke tasting note van de IWSC-jury, bewust in het Engels. */}
+              <p className="tlstep__p">
+                In 2026 werd ons Sappie geproefd door een vakjury. Die gaf ons deze tasting
+                note: <em>&ldquo;Bright citronella and lemon zest aromas that lead to a tangy, rounded
+                citrus palate. The balanced sweet and sour notes give way to a crisp, slightly bitter
+                finish with subtle vegetal hints.&rdquo;</em>
+              </p>
+              <p className="tlstep__p">
+                De volledige uitslag staat
+                op <a href={IWSC_UITSLAG} target="_blank" rel="noreferrer" className="wc-link">de website van de IWSC</a>.
+              </p>
+            </div>
+          </div>
+          <div className="tlstep__media">
+            <StoryPhoto />
+          </div>
+        </div>
+      </li>
+    </ol>
+  );
+}
+
+// Tussenkop boven de vier blokken, zelfde opbouw als op de welkomstpagina.
+// "trots" altijd rood met witte tekst, net als "Utereg" op de homepage (.hl-red).
+function Tussenkop() {
+  return (
+    <header className="ph ph--statement ph--welkom">
+      <h2 className="ph__title ph__title--big">Een score om <span className="hl-red">trots</span> op te zijn.</h2>
+      <p className="ph__body ph__body--medium">
+        Met 93 van de 100 punten hoort ons Sappie bij de beste limoncello&rsquo;s van Europa.
+        Hieronder lees je in vier punten wat deze score voor ons betekent.
+      </p>
+    </header>
+  );
+}
+
+const BLOKKEN = [
+  { nr: '01', titel: 'Zilveren medaille', variant: 'sage', tekst: 'Met 93 punten kreeg ons Sappie een zilveren medaille van de IWSC. Daar zijn we trots op, en het motiveert ons om elke fles net zo goed te blijven maken.' },
+  { nr: '02', titel: 'Beste van Utrecht', variant: 'blauw', tekst: 'Geen limoncello uit Utrecht en omstreken scoorde hoger. Daar zijn we als Uteregse makers extra trots op.' },
+  { nr: '03', titel: 'Vijfde van Europa', variant: 'olijf', tekst: 'Van alle limoncello’s bij de IWSC 2026 scoorden er maar vier hoger dan Sappie. Daarmee lieten we ook een flink aantal Italiaanse limoncello’s achter ons.' },
+  { nr: '04', titel: 'Wat betekent dat?', variant: 'geel', tekst: 'Dat ons Sappie ook buiten Utrecht in de smaak valt. Proef het zelf: bestel direct als ondernemer, of vind een verkooppunt bij jou in de buurt.' },
+];
+
+function Score() {
+  return (
+    <div className="stack">
+      {BLOKKEN.map((b) => (
+        <div key={b.nr} className={`panel panel--${b.variant}`}>
+          <span className="panel__num">{b.nr}</span>
+          <h3 className="panel__title">{b.titel}</h3>
+          <div className="panel__body panel__body--wide">
+            <p className="panel__text">{b.tekst}</p>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -84,7 +179,9 @@ export default function Iwsc2026() {
     <>
       <SiteNav />
       <PageHead />
-      <Inhoud />
+      <WatIsDeIwsc />
+      <Tussenkop />
+      <Score />
       <SiteFooter />
     </>
   );
