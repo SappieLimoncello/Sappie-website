@@ -1,0 +1,58 @@
+import { useEffect } from 'react';
+
+const SITE_URL = 'https://www.sappie-limoncello.nl';
+
+function setMeta(selector, attr, key, content) {
+  let el = document.head.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setCanonical(href) {
+  let el = document.head.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
+}
+
+/**
+ * Zet per pagina een eigen titel, omschrijving, canonical en og-gegevens in
+ * de <head>. index.html bevat de homepage-waarden als standaard; zonder deze
+ * hook zou elke pagina die erven (en dus naar de homepage als canonical
+ * wijzen). scripts/prerender.mjs legt de head vast nadat deze hook gedraaid
+ * heeft, zodat Google de juiste waarden al in de platte HTML ziet.
+ *
+ * path: het pad van de pagina zelf, bijv. '/reviews'. Laat weg bij noindex.
+ * noindex: true voor pagina's die niet in Google horen (bijv. de 404-pagina).
+ */
+export function usePageMeta({ title, description, path, noindex = false }) {
+  useEffect(() => {
+    document.title = title;
+    if (description) {
+      setMeta('meta[name="description"]', 'name', 'description', description);
+      setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    }
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+
+    if (noindex) {
+      setMeta('meta[name="robots"]', 'name', 'robots', 'noindex');
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      document.head.querySelector('meta[name="robots"]')?.remove();
+      if (path) {
+        const url = `${SITE_URL}${path === '/' ? '/' : path}`;
+        setCanonical(url);
+        setMeta('meta[property="og:url"]', 'property', 'og:url', url);
+      }
+    }
+  }, [title, description, path, noindex]);
+}
+
+export default usePageMeta;

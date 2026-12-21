@@ -4,6 +4,7 @@ import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
 import '../../styles/forms.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const CONTACT = {
   email: 'info@sappie-limoncello.nl',
@@ -130,6 +131,11 @@ function SiteFooter() {
 }
 
 export default function Contact() {
+  usePageMeta({
+    title: 'Contact | Sappie Limoncello',
+    description: 'Heb je een vraag over een bestelling of wil je samenwerken met Sappie Limoncello, dan kun je hier contact opnemen met Oscar en Jesse.',
+    path: '/contact',
+  });
   return (
     <>
       <SiteNav />

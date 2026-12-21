@@ -6,6 +6,7 @@ import { useRandomMark } from '../../hooks/useRandomMark';
 import { supabase, supabaseConfigured } from '../../lib/supabaseClient.js';
 import '../../styles/siroop.css';
 import '../../styles/forms.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const siroopFles = '/images/siroop-fles.jpg';
 const lekkerBootjeVaren = '/images/lekker-bootje-varen.png';
@@ -277,6 +278,15 @@ function SiteFooter() {
 // testmodus = de route /sirooptestomgeving: volledige bestelflow zichtbaar
 // om te delen, terwijl /siroop-bestellen de "komt binnenkort"-melding houdt.
 export default function SiroopBestellen({ testmodus = false }) {
+  // De testomgeving (/sirooptestomgeving) hoort niet in Google.
+  usePageMeta(testmodus ? {
+    title: 'Siroop testomgeving | Sappie Limoncello',
+    noindex: true,
+  } : {
+    title: 'Sappie siroop | Limonadesiroop van Amalfi-citroenen',
+    description: 'Onze limonadesiroop maken we van het sap van de citroenen die we voor de limoncello schillen, en hij is binnenkort te bestellen.',
+    path: '/siroop-bestellen',
+  });
   const [aantal, setAantal] = useState(0);
   const [formZichtbaar, setFormZichtbaar] = useState(false);
   const [form, setForm] = useState({ naam: '', email: '' });

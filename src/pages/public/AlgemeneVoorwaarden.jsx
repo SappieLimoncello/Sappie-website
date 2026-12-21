@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import '../../styles/legal.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 function PageHead() {
   return (
@@ -402,6 +403,11 @@ function SiteFooter() {
 }
 
 export default function AlgemeneVoorwaarden() {
+  usePageMeta({
+    title: 'Algemene voorwaarden | Sappie Limoncello',
+    description: 'Hier lees je de algemene voorwaarden van Sappie Limoncello, die je ook als pdf kunt downloaden.',
+    path: '/algemene-voorwaarden',
+  });
   return (
     <>
       <SiteNav />

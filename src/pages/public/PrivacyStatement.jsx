@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import '../../styles/legal.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 function PageHead() {
   return (
@@ -199,6 +200,11 @@ function SiteFooter() {
 }
 
 export default function PrivacyStatement() {
+  usePageMeta({
+    title: 'Privacy statement | Sappie Limoncello',
+    description: 'Hier lees je hoe Sappie Limoncello met je persoonsgegevens omgaat, en je kunt het privacy statement ook als pdf downloaden.',
+    path: '/privacy-statement',
+  });
   return (
     <>
       <SiteNav />

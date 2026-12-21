@@ -1,1 +1,22 @@
-/*  /index.html  200
+# Netlify serveert eerst een bestaand bestand (de geprerenderde pagina's in
+# dist/). Deze regels gelden alleen als er geen bestand is.
+
+# Oude adres van de welkomstpagina (staat op een fysieke QR-code).
+/welkom  /welkom-bij-sappie  301
+
+# Echte routes zonder (of met mislukte) prerender: de app zelf laden.
+/                         /index.html  200
+/productie                /index.html  200
+/winkels-en-restaurants   /index.html  200
+/reviews                  /index.html  200
+/contact                  /index.html  200
+/bestellen                /index.html  200
+/welkom-bij-sappie        /index.html  200
+/siroop-bestellen         /index.html  200
+/sirooptestomgeving       /index.html  200
+/algemene-voorwaarden     /index.html  200
+/privacy-statement        /index.html  200
+/around-the-world         /index.html  200
+
+# Al het andere bestaat niet: echte 404 (geen "soft 404" meer).
+/*  /404.html  404

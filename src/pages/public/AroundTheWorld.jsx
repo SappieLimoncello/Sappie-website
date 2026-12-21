@@ -15,6 +15,7 @@ import viaTuttiventi from '../../assets/photos/via-tuttiventi.jpg';
 import '../../styles/winkels.css';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN || '';
 
@@ -273,6 +274,11 @@ function SiteFooter() {
 }
 
 export default function AroundTheWorld() {
+  usePageMeta({
+    title: 'Sappie Around The World | Sappie Limoncello',
+    description: 'Op deze aardbol zie je waar ons Sappie al is geweest, van de Domtuin in Utrecht tot Toscane.',
+    path: '/around-the-world',
+  });
   const [openPhoto, setOpenPhoto] = useState(null);
   const [activeId, setActiveId] = useState(null);
   return (

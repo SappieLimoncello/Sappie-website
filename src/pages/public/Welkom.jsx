@@ -7,6 +7,7 @@ import oscarEnJesseFoto from '../../assets/photos/oscar-en-jesse.jpg';
 import iwsc93 from '../../assets/badges/iwsc-93.png';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 function StoryPhoto() {
   return (
@@ -169,6 +170,11 @@ function SiteFooter() {
 }
 
 export default function Welkom() {
+  usePageMeta({
+    title: 'Zo bewaar je je Sappie | Sappie Limoncello',
+    description: 'Hier vind je tips om zo lang en goed mogelijk van je fles Sappie limoncello te genieten.',
+    path: '/welkom-bij-sappie',
+  });
   const [openTip, setOpenTip] = useState(null);
   return (
     <>

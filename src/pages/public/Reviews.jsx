@@ -4,6 +4,7 @@ import { ChevronDown, Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
 import '../../styles/reviews.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const THEMES = ['geel', 'blauw', 'creme', 'sage', 'groen'];
 const SIZES = ['normal', 'tall', 'short'];
@@ -327,6 +328,11 @@ function useWallThemeFix(wallRef, visibleList) {
 }
 
 export default function Reviews() {
+  usePageMeta({
+    title: 'Reviews | Sappie Limoncello',
+    description: 'Hier lees je wat klanten van onze limoncello vinden, met meer dan 60 vijfsterrenreviews van onze Google-pagina.',
+    path: '/reviews',
+  });
   const [open, setOpen] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const list = REVIEWS;

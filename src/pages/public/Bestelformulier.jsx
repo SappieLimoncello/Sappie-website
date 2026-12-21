@@ -8,6 +8,7 @@ import '../../styles/forms.css';
 const productBottle = '/images/product-bottle.jpg';
 const productBottleKlassiek = '/images/product-bottle-klassiek.jpg';
 import iwsc93 from '../../assets/badges/iwsc-93.png';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const PRODUCTS = [
   {
@@ -413,6 +414,11 @@ function SiteFooter() {
 }
 
 export default function Bestelformulier() {
+  usePageMeta({
+    title: 'Zakelijk bestellen | Sappie Limoncello',
+    description: 'Als bedrijf kun je Sappie limoncello rechtstreeks bij ons bestellen, in flessen van 100, 500 en 1000 ml.',
+    path: '/bestellen',
+  });
   const [showForm, setShowForm] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const [qty, setQty] = useState({ klein: 0, klassiek: 0, groot: 0 });

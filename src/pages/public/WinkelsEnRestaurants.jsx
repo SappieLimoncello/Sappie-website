@@ -10,6 +10,7 @@ import aanduidingGeel from '../../assets/marks/aanduiding-geel.png';
 import aanduidingBlauw from '../../assets/marks/aanduiding-blauw.png';
 import '../../styles/winkels.css';
 import '../../styles/welkom.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN || '';
 
@@ -495,6 +496,11 @@ function SiteFooter() {
 }
 
 export default function WinkelsEnRestaurants() {
+  usePageMeta({
+    title: 'Waar koop je Sappie? | Verkooppunten in Utrecht',
+    description: 'Op deze kaart vind je alle winkels, slijterijen en cafés in en rond Utrecht waar je Sappie limoncello kunt kopen.',
+    path: '/winkels-en-restaurants',
+  });
   const [activeId, setActiveId] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
   const isMobile = useIsMobile();

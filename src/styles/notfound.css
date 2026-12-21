@@ -1,0 +1,25 @@
+/* ================================================================
+   SAPPIE — 404-pagina (pagina niet gevonden)
+   Gebruikt de standaard paginakop (.ph--statement); alleen de knoppen
+   eronder zijn pagina-eigen, in de stijl van de Bestellen-knop.
+   ================================================================ */
+
+.nf__links {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+  margin: 2rem 0 clamp(3rem, 8vw, 6rem);
+}
+.nf__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  background: var(--sappie-sage); color: var(--warm-wit);
+  transition: filter 140ms ease, color 140ms ease;
+}
+.nf__btn:hover { color: var(--citroengeel); }
+.nf__btn--primary { background: var(--citroengeel); color: var(--olijfgroen); }
+.nf__btn--primary:hover { color: var(--olijfgroen); filter: brightness(0.94); }
+
+@media (max-width: 759px) {
+  .nf__links { flex-direction: column; align-items: stretch; margin-top: 1.5rem; }
+}

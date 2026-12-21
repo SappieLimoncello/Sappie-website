@@ -42,7 +42,13 @@ const PRERENDER_ROUTES = [
 const EXCLUDED_ROUTES = {
   '/welkom': 'redirect naar /welkom-bij-sappie, geen eigen inhoud',
   '/sirooptestomgeving': 'tijdelijke testomgeving om te delen, bewust niet vindbaar voor crawlers',
+  '*': 'vangnet voor onbekende adressen; wordt apart als dist/404.html geprerenderd',
 };
+
+// Een adres dat gegarandeerd niet bestaat: de app toont daar de 404-pagina,
+// die we als dist/404.html wegschrijven. public/_redirects serveert dat
+// bestand met status 404 voor elk adres zonder eigen pagina.
+const NOT_FOUND_PROBE = '/__pagina-bestaat-niet__';
 
 function checkRoutesAccountedFor() {
   const appSource = readFileSync(join(ROOT, 'src', 'App.jsx'), 'utf8');
@@ -67,16 +73,17 @@ async function waitForServer(url, attemptsLeft = 40) {
   }
 }
 
-async function prerenderRoute(browser, route) {
+async function prerenderRoute(browser, route, outFile) {
   const page = await browser.newPage();
   try {
     page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS);
     await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle2' });
     const html = await page.content();
     const outDir = route === '/' ? DIST : join(DIST, route.replace(/^\//, ''));
-    mkdirSync(outDir, { recursive: true });
-    writeFileSync(join(outDir, 'index.html'), html);
-    console.log(`  ✓ ${route}`);
+    const target = outFile || join(outDir, 'index.html');
+    mkdirSync(dirname(target), { recursive: true });
+    writeFileSync(target, html);
+    console.log(`  ✓ ${route}${outFile ? ` -> ${outFile.replace(DIST, 'dist')}` : ''}`);
   } finally {
     await page.close();
   }
@@ -114,6 +121,13 @@ async function main() {
           // de normale client-side-gerenderde SPA-pagina, zoals voorheen.
           console.warn(`  ! ${route} kon niet worden geprerenderd, sla over: ${err.message}`);
         }
+      }
+      // Zonder 404.html geeft Netlify zijn eigen kale foutpagina; dat is
+      // lelijk maar niet fataal, dus ook hier niet de build laten falen.
+      try {
+        await prerenderRoute(browser, NOT_FOUND_PROBE, join(DIST, '404.html'));
+      } catch (err) {
+        console.warn(`  ! 404-pagina kon niet worden geprerenderd: ${err.message}`);
       }
     } finally {
       await browser.close();

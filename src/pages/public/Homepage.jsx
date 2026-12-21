@@ -5,6 +5,7 @@ import { SiteNav } from '../../components/SiteNav.jsx';
 import '../../styles/homepage.css';
 import iwsc93 from '../../assets/badges/iwsc-93.png';
 import oscarEnJesseDomtuin from '../../assets/photos/oscar-en-jesse-domtuin.jpg';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const heroImg = '/images/hero-gracht.jpg';
 const beeldmerk9 = '/images/beeldmerk-9.png';
@@ -325,6 +326,11 @@ function SiteFooter() {
 }
 
 export default function Homepage() {
+  usePageMeta({
+    title: 'Sappie Limoncello | Ambachtelijke limoncello uit Utrecht',
+    description: 'Sappie is een ambachtelijke limoncello uit Utrecht, met de hand gemaakt van Amalfi-citroenen en bekroond met 93/100 punten bij de IWSC 2026.',
+    path: '/',
+  });
   return (
     <>
       <SiteNav />

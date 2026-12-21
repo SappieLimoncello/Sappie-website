@@ -5,6 +5,7 @@ import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
 import '../../styles/welkom.css';
 import '../../styles/productie.css';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const SECTIONS = [
   {
@@ -234,6 +235,11 @@ function SiteFooter() {
 }
 
 export default function Productie() {
+  usePageMeta({
+    title: 'Hoe wordt Sappie gemaakt? | Sappie Limoncello',
+    description: 'Op deze pagina leggen we uit hoe we onze limoncello in Utrecht maken, van het schillen van de Amalfi-citroenen tot het bottelen en bezorgen.',
+    path: '/productie',
+  });
   return (
     <>
       <SiteNav />

@@ -11,6 +11,7 @@ import SiroopBestellen from './pages/public/SiroopBestellen.jsx';
 import AlgemeneVoorwaarden from './pages/public/AlgemeneVoorwaarden.jsx';
 import PrivacyStatement from './pages/public/PrivacyStatement.jsx';
 import AroundTheWorld from './pages/public/AroundTheWorld.jsx';
+import NotFound from './pages/public/NotFound.jsx';
 
 // Lazy geladen: bevat mapbox-gl, een zware library die alleen nodig is
 // op deze pagina — niet meesturen in het hoofdbundle van de site.
@@ -65,6 +66,8 @@ export default function App() {
           <Route path="/privacy-statement" element={<PrivacyStatement />} />
           {/* Staat in SiteNav als uitklapitem onder Reviews. */}
           <Route path="/around-the-world" element={<AroundTheWorld />} />
+          {/* Elk onbekend adres. Wordt als dist/404.html geprerenderd (status 404 via _redirects). */}
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
