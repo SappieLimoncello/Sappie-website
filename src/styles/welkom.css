@@ -31,6 +31,10 @@
   font-family: var(--font-display); font-weight: 600; font-size: 1rem;
   color: var(--olijf-zwart); text-align: center; padding: 0.7rem 0 0.9rem;
 }
+/* Stempel rechtsboven, voor een polaroid die naar rechts helt. */
+.wc-story__badge--rechts { left: auto; right: 0.8rem; transform: translate(50%, -50%) rotate(10deg); width: clamp(96px, 21%, 144px); }
+/* Op mobiel minder ver uitsteken, anders valt hij rechts van het scherm af. */
+@media (max-width: 759px) { .wc-story__badge--rechts { transform: translate(25%, -50%) rotate(10deg); } }
 .wc-story__photo--geel       { background: var(--citroengeel); }
 .wc-story__photo--sage       { background: var(--sappie-sage); }
 .wc-story__photo--rood       { background: var(--utrecht-rood); }

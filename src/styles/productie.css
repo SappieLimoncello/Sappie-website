@@ -79,6 +79,8 @@
 .prodpolaroid { width: 100%; max-width: 480px; margin: 0 auto; }
 .tlstep--bare .prodpolaroid { max-width: 624px; }
 .prodpolaroid.wc-story__photo--polaroid .wc-story__img { aspect-ratio: 16 / 9; }
+/* Gewone foto (geen video): 3:2, de verhouding van de camera, dus zonder bijsnijden. */
+.prodpolaroid--foto.wc-story__photo--polaroid .wc-story__img { aspect-ratio: 3 / 2; }
 .prodpolaroid--rechts.wc-story__photo--polaroid { transform: rotate(2.5deg); }
 .prodpolaroid .wc-story__cap { min-height: 50px; }
 .prodpolaroid__placeholder {

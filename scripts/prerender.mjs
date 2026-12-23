@@ -36,6 +36,7 @@ const PRERENDER_ROUTES = [
   '/algemene-voorwaarden',
   '/privacy-statement',
   '/around-the-world',
+  '/iwsc-2026',
 ];
 
 // Route -> reden waarom die bewust geen platte HTML krijgt.
