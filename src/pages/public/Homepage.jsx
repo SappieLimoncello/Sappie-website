@@ -134,7 +134,7 @@ function VariantWerf() {
       <section className="intro">
         <h2 className="intro__title">De beste van <span className="hl-red">Utereg</span> en omstreken.</h2>
         <p className="intro__body">
-          In 2026 behaalde Sappie maar liefst <a href="https://www.iwsc.net/results/detail/173259/limoncello" target="_blank" rel="noreferrer">93/100 punten</a> bij de International
+          In 2026 behaalde Sappie maar liefst <Link to="/iwsc-2026/">93/100 punten</Link> bij de International
           Wine &amp; Spirit Competition. Hiermee zijn we niet alleen de beste van
           Utrecht en omstreken, maar de twee na beste van Nederland!
         </p>

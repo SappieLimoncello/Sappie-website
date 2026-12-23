@@ -35,7 +35,7 @@ function Verhaal() {
           een flesje te stoppen. Samen zijn we op zoek gegaan naar de beste ingredi&euml;nten
           en de perfecte balans in smaak. Ook viel ons Sappie in smaak bij de jury van de
           IWSC (International Wine &amp; Spirit competition), in 2026 hebben we hier maar
-          liefst <a href="https://www.iwsc.net/results/detail/173259/limoncello" target="_blank" rel="noreferrer" className="wc-link">93/100 punten</a> behaald!
+          liefst <Link to="/iwsc-2026/" className="wc-link">93/100 punten</Link> behaald!
         </p>
         <p>
           Hiermee zijn we niet alleen de beste van Utrecht en omstreken, maar de twee na
