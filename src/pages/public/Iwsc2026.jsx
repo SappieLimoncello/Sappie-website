@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
-import waxstempel from '../../assets/badges/sappie-waxstempel-olijfgroen.png';
+import waxstempel from '../../assets/badges/sappie-waxstempel-gebroken-wit.png';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
 import '../../styles/productie.css';
 import '../../styles/homepage.css';
+import '../../styles/iwsc.css';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 // Pagina over de IWSC 2026-score van Sappie. Bewust niet in het hoofdmenu
@@ -37,7 +38,7 @@ function PageHead() {
 
 function StoryPhoto() {
   return (
-    <figure className="wc-story__photo wc-story__photo--polaroid wc-story__photo--geel prodpolaroid prodpolaroid--rechts prodpolaroid--foto">
+    <figure className="wc-story__photo wc-story__photo--polaroid wc-story__photo--donkergroen prodpolaroid prodpolaroid--rechts prodpolaroid--foto">
       <img src={waxstempel} alt="Sappie-waxstempel" className="wc-story__badge wc-story__badge--rechts" />
       <img src={productBottleKlassiek} alt="Fles Sappie limoncello tussen verse citroenen" className="wc-story__img" />
       <figcaption className="wc-story__cap"></figcaption>
@@ -56,16 +57,16 @@ function WatIsDeIwsc() {
             <div className="tlstep__body">
               <p className="tlstep__p">
                 De IWSC (International Wine &amp; Spirit Competition) is een van de bekendste
-                internationale wedstrijden voor wijn en gedistilleerd. Elk jaar sturen makers uit
+                internationale wedstrijden voor wijn en gedistilleerd, elk jaar sturen makers uit
                 de hele wereld hun dranken in.
               </p>
               <p className="tlstep__p">
                 Een jury van vakmensen proeft alle dranken blind. Ze weten dus niet van welk merk
-                een glas is. Daarna krijgt elke drank een score van maximaal 100 punten.
+                een glas is, daarna krijgt elke drank een score van maximaal 100 punten.
               </p>
               {/* Letterlijke tasting note van de IWSC-jury, bewust in het Engels. */}
               <p className="tlstep__p">
-                In 2026 werd ons Sappie geproefd door een vakjury. Die gaf ons deze tasting
+                In 2026 werd ons Sappie geproefd door een vakjury, die gaf ons deze tasting
                 note: <em>&ldquo;Bright citronella and lemon zest aromas that lead to a tangy, rounded
                 citrus palate. The balanced sweet and sour notes give way to a crisp, slightly bitter
                 finish with subtle vegetal hints.&rdquo;</em>
@@ -100,15 +101,15 @@ function Tussenkop() {
 }
 
 const BLOKKEN = [
-  { nr: '01', titel: 'Zilveren medaille', variant: 'sage', tekst: 'Met 93 punten kreeg ons Sappie een zilveren medaille van de IWSC. Daar zijn we trots op, en het motiveert ons om elke fles net zo goed te blijven maken.' },
+  { nr: '01', titel: 'Zilveren medaille', variant: 'sage', tekst: 'Met 93 punten kreeg ons Sappie een zilveren medaille van de IWSC. Daar zijn we enorm trots op, en het motiveert ons om elke fles net zo goed te blijven maken!' },
   { nr: '02', titel: 'Beste van Utrecht', variant: 'blauw', tekst: 'Geen limoncello uit Utrecht en omstreken scoorde hoger. Daar zijn we als Uteregse makers extra trots op.' },
   { nr: '03', titel: 'Vijfde van Europa', variant: 'olijf', tekst: 'Van alle limoncello’s bij de IWSC 2026 scoorden er maar vier hoger dan Sappie. Daarmee lieten we ook een flink aantal Italiaanse limoncello’s achter ons.' },
-  { nr: '04', titel: 'Wat betekent dat?', variant: 'geel', tekst: 'Dat ons Sappie ook buiten Utrecht in de smaak valt. Proef het zelf: bestel direct als ondernemer, of vind een verkooppunt bij jou in de buurt.' },
+  { nr: '04', titel: 'Wat betekent dat?', variant: 'geel', tekst: <>Dat ons Sappie ook buiten Utrecht in de smaak valt. Proef het zelf: bestel direct als ondernemer, of vind een <Link to="/winkels-en-restaurants/">verkooppunt</Link> bij jou in de buurt.</> },
 ];
 
 function Score() {
   return (
-    <div className="stack">
+    <div className="stack iwsc-blokken">
       {BLOKKEN.map((b) => (
         <div key={b.nr} className={`panel panel--${b.variant}`}>
           <span className="panel__num">{b.nr}</span>
