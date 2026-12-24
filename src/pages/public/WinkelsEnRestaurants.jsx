@@ -66,12 +66,6 @@ const LOCATIONS = [
     lat: 52.089975, lng: 5.110255,
   },
   {
-    id: 'besselings-booze', category: 'slijterij', name: "Besselings' Booze",
-    addr: 'Damstraat 43, 3531 BS Utrecht', tel: '030 785 97 25',
-    hours: { ma: null, di: ['11:00', '19:00'], wo: ['11:00', '19:00'], do: ['11:00', '19:00'], vr: ['11:00', '19:00'], za: ['11:00', '18:00'], zo: null },
-    lat: 52.092443, lng: 5.103496,
-  },
-  {
     id: 'biltstraat', category: 'slijterij', name: 'Biltstraat Wijn & Whisky',
     addr: 'Biltstraat 36, 3572 BC Utrecht', tel: '030 233 34 23',
     hours: { ma: ['12:00', '18:00'], di: ['10:00', '18:00'], wo: ['10:00', '18:00'], do: ['10:00', '20:00'], vr: ['10:00', '20:00'], za: ['10:00', '18:00'], zo: ['12:00', '18:00'] },
