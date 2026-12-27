@@ -78,7 +78,23 @@ async function prerenderRoute(browser, route, outFile) {
   const page = await browser.newPage();
   try {
     page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS);
-    await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle2' });
+    // Vaste desktopbreedte en vaste 'willekeur': de HTML moet gelijk zijn aan
+    // de eerste weergave van React in de browser, anders mislukt de hydratie
+    // en bouwt React de hele pagina opnieuw op.
+    await page.setViewport({ width: 1280, height: 800 });
+    await page.evaluateOnNewDocument(() => { Math.random = () => 0; });
+    // Met slash aan het eind, zoals Netlify de pagina serveert (anders staat
+    // de actieve menulink niet aan in de HTML).
+    await page.goto(`${BASE_URL}${route.replace(/\/*$/, '/')}`, { waitUntil: 'networkidle2' });
+    // React maakt van bv. {label} gevolgd door een spatie twee tekstnodes; de
+    // browser voegt die bij het opslaan samen. renderToString zet er <!-- -->
+    // tussen, en dat verwacht hydrateRoot. Dat doen we hier ook.
+    await page.evaluate(() => {
+      const root = document.getElementById('root');
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+      for (const t of nodes) if (t.nextSibling && t.nextSibling.nodeType === 3) t.after(document.createComment(' '));
+    });
     const html = await page.content();
     const outDir = route === '/' ? DIST : join(DIST, route.replace(/^\//, ''));
     const target = outFile || join(outDir, 'index.html');

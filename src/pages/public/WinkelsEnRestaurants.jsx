@@ -137,13 +137,13 @@ function getOpenStatus(hours) {
 const LOCATE_STORAGE_KEY = 'sappie-locator-coords';
 
 function useIsMobile(maxWidth = 820) {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(`(max-width: ${maxWidth}px)`).matches
-  );
+  // Eerst desktop (zoals de vooraf gemaakte HTML), direct na het laden de echte breedte.
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia(`(max-width: ${maxWidth}px)`);
     const handler = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, [maxWidth]);
