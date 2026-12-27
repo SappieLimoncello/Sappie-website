@@ -90,6 +90,14 @@ async function prerenderRoute(browser, route, outFile) {
     // browser voegt die bij het opslaan samen. renderToString zet er <!-- -->
     // tussen, en dat verwacht hydrateRoot. Dat doen we hier ook.
     await page.evaluate(() => {
+      // Mapbox bouwt de kaart (canvas, markers, knoppen) in een div die React
+      // leeg rendert. Die inhoud hoort niet in de HTML: React verwacht een lege
+      // div, en Mapbox bouwt de kaart in de browser toch opnieuw op.
+      document.querySelectorAll('.mapbox-container').forEach((el) => {
+        el.replaceChildren();
+        el.className = 'mapbox-container';
+        el.removeAttribute('style');
+      });
       const root = document.getElementById('root');
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
