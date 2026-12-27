@@ -7,8 +7,9 @@ import { supabase, supabaseConfigured } from '../../lib/supabaseClient.js';
 import '../../styles/siroop.css';
 import '../../styles/forms.css';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS } from '../../lib/fotos';
 
-const siroopFles = '/images/siroop-fles.jpg';
 const lekkerBootjeVaren = '/images/lekker-bootje-varen.png';
 
 const PRIJS_PER_FLES = 8.99;
@@ -88,7 +89,7 @@ function SiroopCard({ aantal, voorraad, onMinder, onMeer }) {
   return (
     <div className="siroop__prod">
       <div className="siroop__prod-photo">
-        <img src={siroopFles} alt="Sappie Siroop" className="siroop__prod-img" />
+        <Foto foto={FOTOS.siroop} sizes="(max-width: 760px) 100vw, 400px" alt="Flessen Sappie limonadesiroop in het tegenlicht" className="siroop__prod-img" />
       </div>
       <div className="siroop__prod-body">
         <h2 className="siroop__prod-name">Sappie Siroop <span className="siroop__prod-ml">- 700ml</span></h2>

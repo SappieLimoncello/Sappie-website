@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
-
-const SITE_URL = 'https://www.sappie-limoncello.nl';
+import { OG, SITE_URL } from '../lib/fotos';
 
 function setMeta(selector, attr, key, content) {
   let el = document.head.querySelector(selector);
@@ -10,6 +9,20 @@ function setMeta(selector, attr, key, content) {
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+}
+
+// JSON-LD van de pagina zelf (WebPage met primaryImageOfPage), naast het
+// Organization-blok uit index.html.
+function setPaginaJsonLd(data) {
+  let el = document.head.querySelector('script#ld-pagina');
+  if (!data) { el?.remove(); return; }
+  if (!el) {
+    el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.id = 'ld-pagina';
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
 }
 
 function setCanonical(href) {
@@ -31,8 +44,10 @@ function setCanonical(href) {
  *
  * path: het pad van de pagina zelf, bijv. '/reviews/' (met slash aan het eind). Laat weg bij noindex.
  * noindex: true voor pagina's die niet in Google horen (bijv. de 404-pagina).
+ * image: deelafbeelding uit OG in src/lib/fotos.js (standaard de fles). Wordt
+ *   og:image (met maten en alt) en primaryImageOfPage in de JSON-LD.
  */
-export function usePageMeta({ title, description, path, noindex = false }) {
+export function usePageMeta({ title, description, path, noindex = false, image = OG.fles }) {
   useEffect(() => {
     document.title = title;
     if (description) {
@@ -40,10 +55,16 @@ export function usePageMeta({ title, description, path, noindex = false }) {
       setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     }
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    const beeldUrl = `${SITE_URL}${image.url}`;
+    setMeta('meta[property="og:image"]', 'property', 'og:image', beeldUrl);
+    setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(image.w));
+    setMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(image.h));
+    setMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', image.alt);
 
     if (noindex) {
       setMeta('meta[name="robots"]', 'name', 'robots', 'noindex');
       document.head.querySelector('link[rel="canonical"]')?.remove();
+      setPaginaJsonLd(null);
     } else {
       document.head.querySelector('meta[name="robots"]')?.remove();
       if (path) {
@@ -52,9 +73,23 @@ export function usePageMeta({ title, description, path, noindex = false }) {
         const url = `${SITE_URL}${path.replace(/\/*$/, '/')}`;
         setCanonical(url);
         setMeta('meta[property="og:url"]', 'property', 'og:url', url);
+        setPaginaJsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          url,
+          name: title,
+          ...(description ? { description } : {}),
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: beeldUrl,
+            width: image.w,
+            height: image.h,
+            caption: image.alt,
+          },
+        });
       }
     }
-  }, [title, description, path, noindex]);
+  }, [title, description, path, noindex, image]);
 }
 
 export default usePageMeta;

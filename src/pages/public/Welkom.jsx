@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
-import oscarEnJesseFoto from '../../assets/photos/oscar-en-jesse.jpg';
-import iwsc93 from '../../assets/badges/iwsc-93.png';
+import iwsc93 from '../../assets/badges/sappie-limoncello-iwsc-2026-93-punten.png';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS, IWSC_BADGE_ALT, OG } from '../../lib/fotos';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -12,8 +13,8 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 function StoryPhoto() {
   return (
     <figure className="wc-story__photo wc-story__photo--polaroid wc-story__photo--blauw">
-      <img src={iwsc93} alt="IWSC 93 punten, iwsc.net 2026" className="wc-story__badge" />
-      <img src={oscarEnJesseFoto} alt="Oscar &amp; Jesse met een fles Sappie" className="wc-story__img" />
+      <img src={iwsc93} alt={IWSC_BADGE_ALT} className="wc-story__badge" />
+      <Foto foto={FOTOS.makersMetFles} sizes="(max-width: 760px) 100vw, 600px" alt={OG.makersMetFles.alt} className="wc-story__img" />
       <figcaption className="wc-story__cap">Oscar &amp; Jesse</figcaption>
     </figure>
   );
@@ -174,6 +175,7 @@ export default function Welkom() {
     title: 'Zo bewaar je je Sappie | Sappie Limoncello',
     description: 'Hier vind je tips om zo lang en goed mogelijk van je fles Sappie limoncello te genieten.',
     path: '/welkom-bij-sappie/',
+    image: OG.makersMetFles,
   });
   const [openTip, setOpenTip] = useState(null);
   return (

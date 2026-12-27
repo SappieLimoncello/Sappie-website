@@ -4,6 +4,14 @@
 # Oude adres van de welkomstpagina (staat op een fysieke QR-code).
 /welkom  /welkom-bij-sappie/  301
 
+# Afbeeldingen hernoemd (december 2026): oude adressen blijven werken.
+/images/hero-gracht.jpg              /images/sappie-limoncello-utrechtse-gracht-dom.jpg  301
+/images/product-bottle.jpg           /images/sappie-limoncello-fles-citroenen.jpg        301
+/images/product-bottle-klassiek.jpg  /images/sappie-limoncello-fles-citroenen.jpg        301
+/images/siroop-fles.jpg              /images/sappie-siroop-fles.jpg                      301
+/images/beeldmerk-8.png              /images/sappie-limoncello-beeldmerk-8.png           301
+/images/beeldmerk-9.png              /images/sappie-limoncello-beeldmerk-9.png           301
+
 # Echte routes zonder (of met mislukte) prerender: de app zelf laden.
 /                         /index.html  200
 /productie                /index.html  200
