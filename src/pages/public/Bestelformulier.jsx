@@ -5,9 +5,9 @@ import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
 import '../../styles/forms.css';
 
-const productBottle = '/images/product-bottle.jpg';
-const productBottleKlassiek = '/images/product-bottle-klassiek.jpg';
-import iwsc93 from '../../assets/badges/iwsc-93.png';
+import iwsc93 from '../../assets/badges/sappie-limoncello-iwsc-2026-93-punten.png';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS, IWSC_BADGE_ALT } from '../../lib/fotos';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
 const PRODUCTS = [
@@ -16,6 +16,7 @@ const PRODUCTS = [
     variant: 'geel',
     name: 'Klein Sappie',
     ml: '100ml',
+    alt: 'Kleine fles Sappie limoncello (100 ml) met citroenen tussen groene planten',
     text: 'De kleinste van onze flesjes, ideaal voor in cadeau- of kerstpakketten.',
     price: '5,50',
   },
@@ -24,16 +25,17 @@ const PRODUCTS = [
     variant: 'blauw',
     name: 'Klassiek Sappie',
     ml: '500ml',
+    alt: 'Klassieke fles Sappie limoncello (500 ml) met citroenen tussen groene planten',
     text: 'Onze klassieke halve liter fles, zoals verkrijgbaar bij de winkels en slijterijen.',
     price: '18,50',
     badge: true,
-    img: productBottleKlassiek,
   },
   {
     key: 'groot',
     variant: 'sage',
     name: 'Groot Sappie',
     ml: '1000ml',
+    alt: 'Grote fles Sappie limoncello (1000 ml) met citroenen tussen groene planten',
     text: 'Een liter Sappie, voor jezelf of om uit te delen aan vrienden en familie.',
     price: '32,95',
   },
@@ -85,8 +87,9 @@ function ProductGrid({ qty, onChange }) {
       {PRODUCTS.map((p) => (
         <div key={p.key} className={`prod prod--${p.variant}`}>
           <div className="prod__photo">
-            <img src={p.img || productBottle} alt={p.name} className="prod__img" />
-            {p.badge && <img src={iwsc93} alt="IWSC 93 punten, iwsc.net 2026" className="prod__badge" />}
+            {/* Voorlopig dezelfde foto voor alle formaten; de alt noemt het formaat. */}
+            <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt={p.alt} className="prod__img" />
+            {p.badge && <img src={iwsc93} alt={IWSC_BADGE_ALT} className="prod__badge" />}
           </div>
           <div className={`prod__body prod__body--${p.variant}`}>
             <h3 className="prod__name">{p.name} <span className="prod__ml">- {p.ml}</span></h3>

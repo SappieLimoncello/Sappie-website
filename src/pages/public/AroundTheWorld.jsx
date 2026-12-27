@@ -7,11 +7,8 @@ import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
 import { applyBrandMapStyle } from '../../lib/mapboxBrandStyle.js';
 import aanduidingGeel from '../../assets/marks/aanduiding-geel.png';
-import domtuinUtrecht from '../../assets/photos/domtuin-utrecht.jpg';
-import whitbyAbbey from '../../assets/photos/whitby-abbey.jpg';
-import monteDeiCappuccini1 from '../../assets/photos/monte-dei-cappuccini-1.jpg';
-import monteDeiCappuccini2 from '../../assets/photos/monte-dei-cappuccini-2.jpg';
-import viaTuttiventi from '../../assets/photos/via-tuttiventi.jpg';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS, OG } from '../../lib/fotos';
 import '../../styles/winkels.css';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
@@ -27,7 +24,7 @@ const WORLD_PHOTOS = [
     place: 'Domtuin, Nederland',
     lat: 52.0907,
     lng: 5.1214,
-    photos: [domtuinUtrecht],
+    photos: [{ foto: FOTOS.makersMetFles, alt: OG.makersMetFles.alt }],
     caption: 'Waar het allemaal begon: in de Domtuin.',
   },
   {
@@ -35,7 +32,7 @@ const WORLD_PHOTOS = [
     place: 'Whitby Abbey, Verenigd Koninkrijk',
     lat: 54.4869,
     lng: -0.6068,
-    photos: [whitbyAbbey],
+    photos: [{ foto: FOTOS.whitby, alt: 'Fles Sappie op een oude stenen muur, met de ruïne van Whitby Abbey op de achtergrond' }],
     caption: 'Sappie op bezoek bij Whitby Abbey.',
   },
   {
@@ -43,7 +40,10 @@ const WORLD_PHOTOS = [
     place: 'Monte dei Cappuccini, Italië',
     lat: 45.0596,
     lng: 7.6975,
-    photos: [monteDeiCappuccini1, monteDeiCappuccini2],
+    photos: [
+      { foto: FOTOS.turijn1, alt: 'Fles Sappie op een bakstenen muur met uitzicht over Turijn en de Mole Antonelliana' },
+      { foto: FOTOS.turijn2, alt: 'Fles Sappie van dichtbij op een bakstenen muur boven de daken van Turijn' },
+    ],
     caption: 'Ons Sappie geniet van het uitzicht over de Monte dei Cappuccini.',
   },
   {
@@ -51,7 +51,7 @@ const WORLD_PHOTOS = [
     place: 'Via Tuttiventi, Italië',
     lat: 43.0569,
     lng: 10.6081,
-    photos: [viaTuttiventi],
+    photos: [{ foto: FOTOS.tuttiventi, alt: 'Fles Sappie op een houten paal onder een hoge boom, met de zon tussen de takken' }],
     caption: 'Ons Uteregse Sappie tussen de bomen, op Italiaanse bodem.',
   },
 ];
@@ -206,7 +206,7 @@ function PhotoModal({ item, onClose }) {
       )}
       <div className="modal__card modal__card--creme" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="modal__close" onClick={onClose} aria-label="Sluiten">&times;</button>
-        <img src={item.photos[photoIndex]} alt={item.place} style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '1rem' }} />
+        <Foto foto={item.photos[photoIndex].foto} alt={item.photos[photoIndex].alt} sizes="(max-width: 600px) 100vw, 560px" style={{ width: '100%', height: 'auto', display: 'block', marginBottom: '1rem' }} />
         <div className="modal__meta">
           <span className="modal__name">{item.place}</span>
           <span className="modal__when">{item.caption}</span>

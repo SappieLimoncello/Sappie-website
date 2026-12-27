@@ -3,15 +3,13 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import '../../styles/homepage.css';
-import iwsc93 from '../../assets/badges/iwsc-93.png';
-import oscarEnJesseDomtuin from '../../assets/photos/oscar-en-jesse-domtuin.jpg';
+import iwsc93 from '../../assets/badges/sappie-limoncello-iwsc-2026-93-punten.png';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS, IWSC_BADGE_ALT, OG } from '../../lib/fotos';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
-const heroImg = '/images/hero-gracht.jpg';
-const beeldmerk9 = '/images/beeldmerk-9.png';
-const beeldmerk8 = '/images/beeldmerk-8.png';
-const productBottle = '/images/product-bottle.jpg';
-const productBottleKlassiek = '/images/product-bottle-klassiek.jpg';
+const beeldmerk9 = '/images/sappie-limoncello-beeldmerk-9.png';
+const beeldmerk8 = '/images/sappie-limoncello-beeldmerk-8.png';
 
 const HEADLINES = [
   [{ text: 'Jochie' }, { text: 'Wijfie' }, { text: 'Sappie', dot: true }],
@@ -77,10 +75,10 @@ function Hero() {
 
   return (
     <section className="hero">
-      <img
+      <Foto
+        foto={FOTOS.gracht}
         className="hero__img"
-        src={heroImg}
-        alt="Utrechtse gracht met de Dom op de achtergrond"
+        alt="Utrechtse gracht met mensen op de werf en de Domtoren op de achtergrond"
       />
       <div className="hero__overlay">
         <div className="hero__content">
@@ -197,7 +195,7 @@ function VariantWerf() {
         <div className="shop__grid">
           <Link to="/bestellen/" className="prod prod--geel">
             <div className="prod__photo">
-              <img src={productBottle} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
+              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Kleine fles Sappie limoncello (100 ml) met citroenen tussen groene planten" className="prod__img" />
             </div>
             <div className="prod__body prod__body--geel">
               <h3 className="prod__name">Klein Sappie <span className="prod__ml">- 100ml</span></h3>
@@ -208,8 +206,8 @@ function VariantWerf() {
           </Link>
           <Link to="/bestellen/" className="prod prod--blauw">
             <div className="prod__photo">
-              <img src={productBottleKlassiek} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
-              <img src={iwsc93} alt="IWSC 2026: 93 punten voor Sappie limoncello" className="prod__badge" />
+              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Klassieke fles Sappie limoncello (500 ml) met citroenen tussen groene planten" className="prod__img" />
+              <img src={iwsc93} alt={IWSC_BADGE_ALT} className="prod__badge" />
             </div>
             <div className="prod__body prod__body--blauw">
               <h3 className="prod__name">Klassiek Sappie <span className="prod__ml">- 500ml</span></h3>
@@ -220,7 +218,7 @@ function VariantWerf() {
           </Link>
           <Link to="/bestellen/" className="prod prod--sage">
             <div className="prod__photo">
-              <img src={productBottle} alt="Fles Sappie limoncello tussen verse citroenen" className="prod__img" />
+              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Grote fles Sappie limoncello (1000 ml) met citroenen tussen groene planten" className="prod__img" />
             </div>
             <div className="prod__body prod__body--sage">
               <h3 className="prod__name">Groot Sappie <span className="prod__ml">- 1000ml</span></h3>
@@ -241,8 +239,8 @@ function VariantWerf() {
 function MakersFoto() {
   return (
     <figure className="hp-story__photo">
-      <img src={iwsc93} alt="IWSC 2026: 93 punten voor Sappie limoncello" className="hp-story__badge" />
-      <img src={oscarEnJesseDomtuin} alt="Oscar en Jesse, de makers van Sappie limoncello, in de Domtuin in Utrecht" className="hp-story__img" />
+      <img src={iwsc93} alt={IWSC_BADGE_ALT} className="hp-story__badge" />
+      <Foto foto={FOTOS.makersDomtuin} sizes="(max-width: 760px) 100vw, 600px" alt="Oscar en Jesse, de makers van Sappie limoncello, in de Domtuin in Utrecht" className="hp-story__img" />
       <figcaption className="hp-story__cap">Oscar &amp; Jesse</figcaption>
     </figure>
   );
@@ -335,6 +333,7 @@ export default function Homepage() {
     title: 'Sappie Limoncello | Ambachtelijke limoncello uit Utrecht',
     description: 'Sappie is een ambachtelijke limoncello uit Utrecht, met de hand gemaakt van Amalfi-citroenen en bekroond met 93/100 punten bij de IWSC 2026.',
     path: '/',
+    image: OG.makersDomtuin,
   });
   return (
     <>

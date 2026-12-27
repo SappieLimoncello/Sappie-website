@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import { useRandomMark } from '../../hooks/useRandomMark';
-import waxstempel from '../../assets/badges/sappie-waxstempel-gebroken-wit.png';
+import waxstempel from '../../assets/badges/sappie-limoncello-waxstempel.png';
+import { Foto } from '../../components/Foto.jsx';
+import { FOTOS } from '../../lib/fotos';
 import '../../styles/reviews.css';
 import '../../styles/welkom.css';
 import '../../styles/productie.css';
@@ -16,8 +18,6 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 // (.ph), tekst-en-polaroidindeling van de productiepagina (.prodtl/.tlstep,
 // productie.css) en gekleurde blokken (.stack/.panel).
 
-// Dezelfde productfoto als op de bestelpagina (fles in het groen).
-const productBottleKlassiek = '/images/product-bottle-klassiek.jpg';
 
 const IWSC_UITSLAG = 'https://www.iwsc.net/results/detail/173259/limoncello';
 
@@ -39,8 +39,9 @@ function PageHead() {
 function StoryPhoto() {
   return (
     <figure className="wc-story__photo wc-story__photo--polaroid wc-story__photo--donkergroen prodpolaroid prodpolaroid--rechts prodpolaroid--foto">
-      <img src={waxstempel} alt="Sappie-waxstempel" className="wc-story__badge wc-story__badge--rechts" />
-      <img src={productBottleKlassiek} alt="Fles Sappie limoncello tussen verse citroenen" className="wc-story__img" />
+      <img src={waxstempel} alt="" className="wc-story__badge wc-story__badge--rechts" />
+      {/* Dezelfde productfoto als op de bestelpagina. */}
+      <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 600px" alt="Klassieke fles Sappie limoncello met citroenen tussen groene planten" className="wc-story__img" />
       <figcaption className="wc-story__cap"></figcaption>
     </figure>
   );
