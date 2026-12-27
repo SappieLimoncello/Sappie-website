@@ -83,6 +83,13 @@ async function prerenderRoute(browser, route, outFile) {
     // en bouwt React de hele pagina opnieuw op.
     await page.setViewport({ width: 1280, height: 800 });
     await page.evaluateOnNewDocument(() => { Math.random = () => 0; });
+    // Google-tag niet laten draaien tijdens de prerender: geen nepbezoeken in
+    // de statistieken en geen door Google toegevoegde scripts in de HTML.
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+      if (/googletagmanager\.com|google-analytics\.com|doubleclick\.net/.test(req.url())) req.abort();
+      else req.continue();
+    });
     // Met slash aan het eind, zoals Netlify de pagina serveert (anders staat
     // de actieve menulink niet aan in de HTML).
     await page.goto(`${BASE_URL}${route.replace(/\/*$/, '/')}`, { waitUntil: 'networkidle2' });
