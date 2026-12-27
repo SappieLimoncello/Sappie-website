@@ -79,10 +79,12 @@ const REVIEWS = RAW_REVIEWS.map((r, i) => ({
 
 function useIsMobile(breakpoint) {
   const query = `(max-width: ${breakpoint}px)`;
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia(query).matches);
+  // Eerst desktop (zoals de vooraf gemaakte HTML), direct na het laden de echte breedte.
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const mql = window.matchMedia(query);
     const onChange = () => setIsMobile(mql.matches);
+    onChange();
     mql.addEventListener('change', onChange);
     return () => mql.removeEventListener('change', onChange);
   }, [query]);

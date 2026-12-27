@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import PublicLayout from './pages/public/PublicLayout.jsx';
 import Homepage from './pages/public/Homepage.jsx';
@@ -14,9 +14,10 @@ import AroundTheWorld from './pages/public/AroundTheWorld.jsx';
 import Iwsc2026 from './pages/public/Iwsc2026.jsx';
 import NotFound from './pages/public/NotFound.jsx';
 
-// Lazy geladen: bevat mapbox-gl, een zware library die alleen nodig is
-// op deze pagina — niet meesturen in het hoofdbundle van de site.
-const WinkelsEnRestaurants = lazy(() => import('./pages/public/WinkelsEnRestaurants.jsx'));
+// Niet lazy: een lazy route met <Suspense> laat de hydratie van de vooraf
+// gemaakte HTML mislukken (die mist de Suspense-markeringen). mapbox-gl zit
+// via AroundTheWorld toch al in de hoofdbundel.
+import WinkelsEnRestaurants from './pages/public/WinkelsEnRestaurants.jsx';
 
 // Fallback tijdens het laden van die mapbox-gl-chunk: zonder dit voelt de
 // pagina aan alsof de site vastloopt (leeg wit scherm terwijl er wordt gewacht).
@@ -51,7 +52,7 @@ export default function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Homepage />} />
           <Route path="/productie" element={<Productie />} />
-          <Route path="/winkels-en-restaurants" element={<Suspense fallback={null}><WinkelsEnRestaurants /></Suspense>} />
+          <Route path="/winkels-en-restaurants" element={<WinkelsEnRestaurants />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/bestellen" element={<Bestelformulier />} />
