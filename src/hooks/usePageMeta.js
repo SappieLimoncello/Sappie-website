@@ -44,17 +44,23 @@ function setCanonical(href) {
  *
  * path: het pad van de pagina zelf, bijv. '/reviews/' (met slash aan het eind). Laat weg bij noindex.
  * noindex: true voor pagina's die niet in Google horen (bijv. de 404-pagina).
- * image: deelafbeelding uit OG in src/lib/fotos.js (standaard de fles). Wordt
- *   og:image (met maten en alt) en primaryImageOfPage in de JSON-LD.
+ * image: deelafbeelding { url, w, h, alt }, bijv. uit OG in src/lib/fotos.js
+ *   (standaard de fles). Wordt og:image (met maten en alt) en
+ *   primaryImageOfPage in de JSON-LD.
+ * canonicalPath: optioneel; houdt ook bij noindex een canonical (bijv.
+ *   /selectie/ wijst naar /cocktails/).
+ * ogTitle: optioneel andere og:title dan de <title>.
  */
-export function usePageMeta({ title, description, path, noindex = false, image = OG.fles }) {
+export function usePageMeta({
+  title, description, path, noindex = false, image = OG.fles, canonicalPath, ogTitle,
+}) {
   useEffect(() => {
     document.title = title;
     if (description) {
       setMeta('meta[name="description"]', 'name', 'description', description);
       setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     }
-    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', ogTitle || title);
     const beeldUrl = `${SITE_URL}${image.url}`;
     setMeta('meta[property="og:image"]', 'property', 'og:image', beeldUrl);
     setMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(image.w));
@@ -63,7 +69,8 @@ export function usePageMeta({ title, description, path, noindex = false, image =
 
     if (noindex) {
       setMeta('meta[name="robots"]', 'name', 'robots', 'noindex');
-      document.head.querySelector('link[rel="canonical"]')?.remove();
+      if (canonicalPath) setCanonical(`${SITE_URL}${canonicalPath.replace(/\/*$/, '/')}`);
+      else document.head.querySelector('link[rel="canonical"]')?.remove();
       setPaginaJsonLd(null);
     } else {
       document.head.querySelector('meta[name="robots"]')?.remove();
@@ -89,7 +96,7 @@ export function usePageMeta({ title, description, path, noindex = false, image =
         });
       }
     }
-  }, [title, description, path, noindex, image]);
+  }, [title, description, path, noindex, image, canonicalPath, ogTitle]);
 }
 
 export default usePageMeta;

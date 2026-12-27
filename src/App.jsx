@@ -11,6 +11,10 @@ import SiroopBestellen from './pages/public/SiroopBestellen.jsx';
 import AlgemeneVoorwaarden from './pages/public/AlgemeneVoorwaarden.jsx';
 import PrivacyStatement from './pages/public/PrivacyStatement.jsx';
 import AroundTheWorld from './pages/public/AroundTheWorld.jsx';
+import DrankOverzicht from './pages/public/DrankOverzicht.jsx';
+import DrankDetail from './pages/public/DrankDetail.jsx';
+import Selectie from './pages/public/Selectie.jsx';
+import CocktailInsturen from './pages/public/CocktailInsturen.jsx';
 import Iwsc2026 from './pages/public/Iwsc2026.jsx';
 import NotFound from './pages/public/NotFound.jsx';
 
@@ -68,6 +72,11 @@ export default function App() {
           <Route path="/privacy-statement" element={<PrivacyStatement />} />
           {/* Staat in SiteNav als uitklapitem onder Reviews. */}
           <Route path="/around-the-world" element={<AroundTheWorld />} />
+          {/* Cocktails staan in SiteNav; insturen via de tekst onder de kop van /cocktails/. */}
+          <Route path="/cocktails" element={<DrankOverzicht key="c" soort="c" />} />
+          <Route path="/cocktails/:slug" element={<DrankDetail key="c" soort="c" />} />
+          <Route path="/selectie" element={<Selectie />} />
+          <Route path="/cocktail-insturen" element={<CocktailInsturen />} />
           {/* Nog zonder inhoud; bewust niet in het hoofdmenu. */}
           <Route path="/iwsc-2026" element={<Iwsc2026 />} />
           {/* Elk onbekend adres. Wordt als dist/404.html geprerenderd (status 404 via _redirects). */}

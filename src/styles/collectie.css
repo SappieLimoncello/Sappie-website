@@ -1,0 +1,366 @@
+/* ================================================================
+   SAPPIE — Cocktails, mocktails, recepten en selectie
+   Bouwt op bestaande onderdelen: paginakop (.ph), polaroids
+   (.wc-story__photo--polaroid uit welkom.css), popup (.modal uit
+   reviews.css) en de huisstijlknoppen. Hier alleen wat nog ontbrak.
+   ================================================================ */
+
+/* Enige nieuwe kleur: lichtere tint van het bestaande lucht-blauw, voor mocktails (0,0). */
+:root { --lucht-blauw-licht: color-mix(in srgb, var(--lucht-blauw) 55%, var(--warm-wit)); }
+.wc-story__photo--lichtblauw { background: var(--lucht-blauw-licht); }
+.wc-story__photo--blauw { background: var(--lucht-blauw); }
+.co-mark--nul { background: var(--lucht-blauw-licht); color: var(--olijf-zwart); }
+
+/* ---- Foto of placeholder in vaste verhouding ---- */
+.co-foto { width: 100%; display: block; object-fit: cover; }
+.co-foto--16x9 { aspect-ratio: 16 / 9; }
+.co-foto--4x3 { aspect-ratio: 4 / 3; }
+.co-foto--1x1 { aspect-ratio: 1 / 1; }
+.co-foto--leeg { background: var(--zand); display: flex; align-items: center; justify-content: center; }
+.co-foto__label {
+  font-family: 'Courier New', monospace; font-size: 0.75rem;
+  color: rgba(58,62,44,0.35); text-transform: uppercase; letter-spacing: 0.12em;
+}
+
+/* ---- Labels: 0,0, Bevat alcohol ---- */
+/* Zelfde stijl als het rode bovenschrift boven elke paginatitel (.ph__eyebrow). */
+.co-label {
+  display: inline-block;
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: 0.7rem; letter-spacing: 0.18em; line-height: 1.2;
+  color: var(--utrecht-rood);
+}
+/* Op een donkere polaroidrand: tekstkleur van het bijschrift. */
+/* Recepten: alcohol-label als gevuld blokje (op verzoek zo gebleven). */
+/* DEV-only label voor items die niet meegaan bij mergen. */
+.co-label--lokaal { background: var(--olijf-zwart) !important; color: var(--warm-wit) !important; }
+.co-label--blok { padding: 0.3rem 0.55rem; letter-spacing: 0.12em; font-size: 0.66rem; line-height: 1; }
+.co-label--alcohol { background: var(--utrecht-rood); color: var(--warm-wit); }
+.co-label--geen-alcohol { background: var(--sappie-sage); color: var(--warm-wit); }
+.wc-story__photo--sage .co-label--geen-alcohol { background: var(--olijfgroen); }
+.wc-story__photo--sage .co-label:not(.co-label--blok),
+.wc-story__photo--donkergroen .co-label:not(.co-label--blok),
+.wc-story__photo--rood .co-label:not(.co-label--blok) { color: inherit; }
+.co-ph__labels { display: flex; gap: 0.3rem 1rem; justify-content: center; flex-wrap: wrap; margin: 0 0 0.9rem; }
+.co-ph__labels:empty { display: none; }
+.co-kaart__labels { justify-content: flex-start; margin-bottom: 0.6rem; }
+.ph__body + .co-ph__labels { margin: 1rem 0 0; }
+
+/* ---- Knoppen: zelfde vorm als "Bestellen" in het menu ---- */
+.co-knop {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.7rem 1.3rem; background: var(--citroengeel); color: var(--olijf-zwart);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: none; cursor: pointer; text-decoration: none; transition: filter 140ms ease;
+}
+.co-knop:hover { filter: brightness(0.94); }
+.co-knop:disabled { opacity: 0.6; cursor: default; filter: none; }
+.co-knop:focus-visible, .co-tab:focus-visible, .co-rond:focus-visible, .co-selectieknop:focus-visible {
+  outline: 3px solid var(--utrecht-rood); outline-offset: 3px;
+}
+.co-knop.is-erin { background: var(--sappie-sage); color: var(--warm-wit); }
+.co-knop--rustig { background: none; box-shadow: inset 0 0 0 2px var(--olijf-zwart); }
+.co-knop--klein { padding: 0.45rem 0.75rem; font-size: 0.7rem; }
+.co-knoppen { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; }
+.co-link { font-family: var(--font-display); font-weight: 700; text-decoration: underline; color: inherit; }
+
+/* ---- Schakelaar en tabbladen ---- */
+.co-tabs { display: flex; justify-content: center; margin: 0.4rem auto 0; padding: 0 1.25rem; }
+.co-tabs { gap: 0.5rem; }
+/* Zelfde vorm als de knop "Bestellen": plat, zonder rand. */
+.co-tab {
+  padding: 0.7rem 1.3rem; background: var(--creme); cursor: pointer; text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--olijf-zwart);
+  border: none; transition: filter 140ms ease;
+}
+.co-tab:hover { filter: brightness(0.96); }
+.co-tab.is-actief { background: var(--citroengeel); }
+.co-tab--nul.is-actief { background: var(--lucht-blauw-licht); }
+
+/* ---- Secties en tekst ---- */
+.co-sectie { width: 100%; padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 3.5rem); }
+.co-kop {
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  letter-spacing: -0.01em; line-height: 1; font-size: clamp(1.15rem, 2.2vw, 1.6rem); margin: 0 0 0.7rem;
+}
+.co-kop--midden { text-align: center; }
+.co-tekst { margin: 0 0 1rem; line-height: 1.62; color: var(--text-soft); font-weight: 500; }
+.co-tekst a, .co-linklijst a, .co-alles a { color: inherit; text-decoration: underline; }
+.co-koop { text-align: center; padding-bottom: clamp(2.6rem, 6vw, 4.5rem); }
+.co-terug { color: inherit; text-decoration: none; }
+.co-terug::before { content: '\2190\00a0'; }
+
+/* Alle items als gewone links. Raster dat kolom voor kolom vult: alle kolommen
+   zo breed als de langste naam, namen op één regel, labels recht onder elkaar. */
+.co-alles {
+  list-style: none; padding: 0; margin: 0 auto; width: max-content; max-width: 100%;
+  display: grid; grid-auto-flow: column; column-gap: 2.5rem;
+  grid-template-columns: 1fr; grid-template-rows: repeat(var(--rijen-1), auto);
+}
+@media (min-width: 620px) {
+  .co-alles { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(var(--rijen-2), auto); }
+}
+@media (min-width: 960px) {
+  .co-alles { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(var(--rijen-3), auto); }
+}
+.co-alles__labels { display: flex; align-items: center; gap: 0.6rem; }
+.co-alles li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 2px solid var(--line-soft); font-weight: 500; white-space: nowrap; }
+.co-linklijst { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; font-weight: 500; }
+.co-linklijst--midden { align-items: center; }
+
+/* ---- Polaroids in een raster ---- */
+.co-raster {
+  list-style: none; padding: 0; margin: 0 auto; max-width: 1100px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.co-raster__item { display: flex; flex-direction: column; align-items: center; }
+.co-polaroid.wc-story__photo--polaroid { width: 100%; max-width: 420px; margin: 0.6rem auto 0; }
+.co-raster__item:nth-child(even) .co-polaroid { transform: rotate(2.5deg); }
+.co-polaroid__link { color: inherit; text-decoration: none; display: block; }
+.co-polaroid__cap { font-weight: 700; }
+.co-polaroid__labels { display: flex; justify-content: center; gap: 0.2rem 0.8rem; flex-wrap: wrap; padding: 0 0.5rem 0.8rem; margin-top: -0.4rem; }
+.co-polaroid__labels:empty, .co-alles__labels:empty { display: none; }
+/* Bronvermelding tijdelijke stockfoto, rechtsonder op de foto zelf.
+   Kleur per foto (fotoBron.kleur), zodat hij leesbaar is op die achtergrond. */
+.co-foto__vak { position: relative; }
+.co-fotobron {
+  position: absolute; right: 0.6rem; bottom: 0.5rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.2;
+  text-decoration: none; white-space: nowrap;
+}
+.co-fotobron--wit { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 8px rgba(0, 0, 0, 0.45); }
+.co-fotobron--donker { color: #3a3e2c; text-shadow: 0 0 3px rgba(255, 255, 255, 0.8), 0 0 8px rgba(255, 255, 255, 0.6); }
+a.co-fotobron:hover { text-decoration: underline; }
+.co-raster__knop { margin-top: 1rem; }
+
+/* ---- Detailpagina ---- */
+.co-titelrij { display: flex; align-items: center; justify-content: center; gap: 1rem 1.5rem; flex-wrap: wrap; }
+.co-titelrij .ph__title { margin-bottom: 0; }
+.co-titelrij + .ph__body { margin-top: 1.2rem; }
+.co-detail {
+  width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 11vw, 9.375rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+.co-detail__foto.wc-story__photo--polaroid { margin: 0.6rem auto 0; max-width: 560px; }
+/* Cocktails en mocktails: polaroid verticaal in het midden naast de tekst. */
+.co-detail--midden { align-items: center; }
+.co-detail--midden .co-detail__foto.wc-story__photo--polaroid { margin-top: 0; }
+.co-detail__tekst .co-kop { margin-top: 1.6rem; }
+.co-detail__tekst .co-kop:first-child { margin-top: 0; }
+.co-ingredienten, .co-kort { list-style: none; padding: 0; margin: 0 0 0.8rem; border-top: 2px solid var(--olijf-zwart); }
+.co-ingredienten li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 2px solid var(--line-soft); font-weight: 500; }
+.co-ingredienten li span:last-child { color: var(--text-soft); }
+.co-noot { font-size: var(--fs-small); color: var(--text-soft); font-style: italic; margin: 0 0 0.4rem; }
+.co-stappen { margin: 0; padding-left: 1.4rem; line-height: 1.62; font-weight: 500; }
+.co-stappen li { margin-bottom: 0.5rem; }
+.co-stappen li::marker { font-family: var(--font-display); font-weight: 900; }
+.co-feiten { display: flex; gap: 2rem; margin: 0 0 0.4rem; }
+.co-feiten dt { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-eyebrow); letter-spacing: 0.12em; color: var(--utrecht-rood); }
+.co-feiten dd { margin: 0.25rem 0 0; font-weight: 600; }
+
+/* ---- Swipe-stapel ---- */
+/* Zelfde breedte en marges als de tijdlijn op de productiepagina (.prodtl). */
+.co-stapel { width: 100%; padding: clamp(1.2rem, 3vw, 2rem) clamp(1.5rem, 11vw, 9.375rem) 1rem; margin: 0 auto; overflow-x: clip; }
+.co-stapel__teller { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; margin: 0 0 0.6rem; }
+.co-stapel__hint { text-align: center; font-size: var(--fs-small); color: var(--text-soft); margin: 0.8rem 0 0; }
+.co-stapel--einde { text-align: center; }
+.co-stapel--einde .co-linklijst { align-items: center; }
+
+.co-kaart {
+  position: relative; touch-action: pan-y; user-select: none; cursor: grab;
+  perspective: 1600px;
+  transform: translateX(var(--sleep, 0px)) rotate(var(--kantel, 0deg));
+  transform-origin: 50% 100%;
+  transition: transform 220ms ease;
+}
+.co-kaart.is-sleep { transition: none; cursor: grabbing; }
+.co-kaart.is-weg { transition: transform 280ms ease-in; pointer-events: none; }
+/* Volgende kaart klaar achter de bovenste (alleen mobiel): iets kleiner,
+   lager en gekanteld. Tijdens het vegen schuift hij naar voren (--groei). */
+.co-stapel__vak { position: relative; }
+.co-stapel__vak > .co-kaart:not(.co-kaart--wacht) { z-index: 1; }
+.co-kaart--wacht {
+  position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; cursor: default;
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--groei, 0)) * 14px)) scale(calc(0.95 + var(--groei, 0) * 0.05)) rotate(calc((1 - var(--groei, 0)) * -2.5deg));
+  transition: transform 280ms ease;
+}
+.co-kaart--wacht.is-sleep { transition: none; }
+@media (min-width: 760px) { .co-kaart--wacht { display: none; } }
+/* Foto's niet los meeslepen: de hele kaart wordt gepakt. */
+.co-kaart img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+.co-kaart__binnen { position: relative; transition: transform 450ms ease; transform-style: preserve-3d; display: grid; }
+/* Voor- en achterkant in dezelfde rastercel. Is de kaart om, dan telt de
+   achterkant mee voor de hoogte: de kaart wordt zo hoog als nodig, nooit scrollen. */
+.co-kaart__voor, .co-kaart__achter { grid-area: 1 / 1; }
+.co-kaart.is-om .co-kaart__achter { position: relative; inset: auto; }
+.co-kaart.is-om .co-kaart__binnen { transform: rotateY(180deg); }
+.co-kaart__voor, .co-kaart__achter { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.co-kaart__achter {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--citroengeel);
+  box-shadow: 0 12px 30px rgba(58, 62, 44, 0.18);
+  display: flex; flex-direction: column;
+}
+.co-kaart__achter--blauw { background: var(--lucht-blauw); }
+.co-kaart__achter--lichtblauw { background: var(--lucht-blauw-licht); }
+.co-kaart__achter--sage, .co-kaart__achter--donkergroen { color: var(--warm-wit); }
+.co-kaart__achter--sage { background: var(--sappie-sage); }
+.co-kaart__achter--donkergroen { background: var(--olijfgroen); }
+.co-kaart__achter--sage .co-kort, .co-kaart__achter--donkergroen .co-kort { border-color: var(--warm-wit); }
+.co-kaart__subkop { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-eyebrow); letter-spacing: 0.12em; margin: 0.4rem 0 0.5rem; }
+.co-kort li { padding: 0.45rem 0; border-bottom: 2px solid currentColor; font-weight: 500; }
+/* Achterkant: glas, ingrediënten en garnering compact onder elkaar. */
+.co-achterinfo { margin: 0; }
+.co-achterinfo dd { margin: 0 0 0.7rem; font-weight: 500; }
+.co-achterinfo .co-kaart__subkop { margin: 0 0 0.35rem; padding-bottom: 0.25rem; border-bottom: 1px solid currentColor; }
+.co-achterinfo .co-kort { border-top: none; margin: 0; }
+.co-achterinfo .co-kort li { padding: 0.12rem 0; border-bottom: none; }
+.co-kaart__acties { margin-top: auto; padding-top: 1rem; display: flex; align-items: center; gap: 1.2rem; }
+/* Op elke achterkantkleur een lichte knop, zodat hij altijd opvalt. */
+.co-kaart__achter .co-knop { background: var(--warm-wit); color: var(--olijf-zwart); }
+/* Tweede knop (Volledig recept): zelfde vorm, wit op 85%, zodat de kaartkleur er licht doorheen schijnt. */
+.co-kaart__achter .co-knop.co-knop--tweede { background: color-mix(in srgb, var(--warm-wit) 85%, transparent); color: var(--olijf-zwart); }
+.co-kaart__acties .co-knop { line-height: 1.2; }
+/* Achterkant: tekstkolom vult de hoogte, foto alleen op desktop. */
+.co-kaart__achtertekst { flex: 1; display: flex; flex-direction: column; }
+.co-kaart.is-om .co-kaart__achter { cursor: pointer; }
+.co-kaart.is-om .co-kaart__achter .co-knop { cursor: pointer; }
+.co-kaart__achterfoto { display: none; }
+
+.co-kaart__polaroid.wc-story__photo--polaroid { width: 100%; max-width: 624px; margin: 0.6rem auto 0; }
+.co-kaart__uitleg { display: none; }
+/* Mobiel: korte beschrijving onder de naam in de polaroid. */
+.co-kaart__kortbeschrijving { display: block; font-weight: 500; font-size: 0.88rem; color: inherit; opacity: 0.85; margin-top: 0.2rem; }
+
+.co-stapel__knoppen { display: flex; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.6rem; }
+.co-rond {
+  width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(58,62,44,0.3); transition: filter 140ms ease;
+}
+.co-rond:hover { filter: brightness(0.94); }
+.co-rond:disabled { opacity: 0.45; cursor: default; }
+.co-rond--nee { background: var(--warm-wit); color: var(--utrecht-rood); }
+.co-rond--ja { background: var(--citroengeel); color: var(--olijf-zwart); }
+/* Undo: kleiner rondje tussen ✕ en ✓. */
+.co-rond.co-rond--terug { width: 40px; height: 40px; background: var(--creme); color: var(--olijf-zwart); }
+.co-rond--terug:disabled { opacity: 0.35; box-shadow: none; }
+
+/* Desktop: breder blok, polaroid met uitleg ernaast, om en om links en rechts. */
+@media (min-width: 760px) {
+  .co-kaart__voor { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  /* Kop en tekst zoals bij de stappen op de productiepagina. */
+  .co-kaart__uitleg .co-kop { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 0.5rem; }
+  .co-kaart__uitleg .co-tekst { font-size: 17px; line-height: 1.65; color: var(--olijf-zwart); font-weight: 400; }
+  .co-kaart__uitleg .co-label { margin-bottom: 0.6rem; }
+  .co-kaart__polaroid .co-polaroid__labels { display: none; }
+  .co-kaart.is-rechts .co-kaart__polaroid { order: 2; }
+  .co-kaart.is-rechts .co-kaart__polaroid.wc-story__photo--polaroid { transform: rotate(2.5deg); }
+  .co-kaart__uitleg { display: block; max-width: 30rem; }
+  /* Foto rechts: tekst tegen het midden aan, niet tegen de linkerrand. */
+  .co-kaart.is-rechts .co-kaart__uitleg { justify-self: end; }
+  .co-kaart__polaroid .co-polaroid__cap { visibility: hidden; }
+  .co-kaart__kortbeschrijving { display: none; }
+  .co-kaart__achter { inset: 0 15%; }
+  .co-kaart.is-om .co-kaart__achter { margin: 0 15%; }
+}
+
+/* ---- Selectieknop en paneel ---- */
+.co-selectieknop {
+  /* Vast rechtsonder in beeld. Komt de footer in beeld, dan schuift de knop
+     mee omhoog (--boven-footer, gezet in SelectieKnop), zodat hij erboven blijft. */
+  position: fixed; z-index: 90; right: 1.5rem; bottom: calc(1.5rem + var(--boven-footer, 0px));
+  padding: 0.85rem 1.4rem; background: var(--utrecht-rood); color: var(--warm-wit);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.06em; text-transform: uppercase; border: none; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(58,62,44,0.3);
+}
+.co-selectieknop__ruimte { display: none; }
+@media (max-width: 759px) { .co-selectieknop__ruimte { display: block; } }
+/* Vliegende kopie van de knop bij toevoegen, en de knop die daarna opwipt. */
+.co-vlieg {
+  position: fixed; z-index: 120; pointer-events: none; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(58,62,44,0.45);
+  transform: translate(-50%, -50%);
+}
+.co-paneel { max-height: 85vh; overflow-y: auto; }
+.co-paneel__titel { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.4rem; margin: 0; }
+.co-paneel__groepkop { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-eyebrow); letter-spacing: 0.12em; color: var(--utrecht-rood); margin: 0 0 0.4rem; }
+.co-paneel__lijst { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--olijf-zwart); }
+.co-paneel__lijst li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 2px solid var(--line-soft); }
+.co-paneel__lijst a { color: inherit; font-weight: 600; flex: 1; }
+.co-paneel__soort { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); }
+.co-paneel__weg { background: none; border: none; cursor: pointer; color: var(--utrecht-rood); padding: 0.3rem; display: flex; }
+.co-paneel .co-knop { align-self: flex-start; }
+/* ---- Cocktail insturen ---- */
+.co-instuur__honing { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.co-instuur__fout { margin: 0.8rem 0 0; }
+.co-instuur__verstuur { display: flex; align-items: center; gap: 1.4rem; margin-top: 0.6rem; }
+.co-instuur__verstuur .cform__submit { margin-top: 0; flex-shrink: 0; }
+.co-instuur__akkoord .consent:first-child { margin-top: 0; }
+@media (max-width: 759px) {
+  .co-instuur__verstuur { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
+}
+.co-instuur__stappen { margin: 0 0 1.2rem; padding-left: 1.2rem; line-height: 1.6; }
+.co-instuur__stappen li { margin-bottom: 0.4rem; }
+.co-instuur__foto { margin: 0; line-height: 1.6; opacity: 0.92; }
+.co-instuur__knoppen { justify-content: flex-start; }
+.co-stapel__insturen { margin: 1.6rem 0 0; }
+.co-stapel__insturen a { color: inherit; text-decoration: underline; font-weight: 600; }
+
+.co-paneel__delen { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.co-paneel__delen .co-knop { line-height: 1.2; flex: 1 1 auto; }
+.co-paneel__delen .co-knop svg { width: 16px; height: 16px; }
+.co-knop.co-knop--whatsapp { background: #25d366; color: var(--olijf-zwart); }
+.co-melding {
+  position: fixed; left: 50%; bottom: 5rem; transform: translateX(-50%); z-index: 110;
+  background: var(--olijf-zwart); color: var(--warm-wit); padding: 0.7rem 1.2rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Brede schermen: tekst links, foto rechts. Achterkant hooguit 62rem breed en
+   in het midden, zodat lijnen en foto niet meerekken met een brede kaart. */
+@media (min-width: 1000px) {
+  .co-kaart__achter { inset: 0; max-width: 62rem; margin: 0 auto; flex-direction: row; align-items: center; gap: clamp(2rem, 4vw, 3.5rem); }
+  .co-kaart.is-om .co-kaart__achter { margin: 0 auto; width: 100%; }
+  .co-kaart__achtertekst { flex: 1 1 0; min-width: min-content; align-self: stretch; }
+  .co-kaart__acties .co-knop { white-space: nowrap; }
+  .co-kaart__achterfoto { display: block; flex: 1 1 0; min-width: 0; max-width: 520px; padding: 0.5rem; background: var(--warm-wit); box-shadow: 0 8px 20px rgba(58, 62, 44, 0.2); transform: rotate(2deg); }
+}
+
+/* ---- Mobiel ---- */
+@media (max-width: 759px) {
+  /* Achterkant kaart: tekst even groot als de intro bovenaan (15px). */
+  .co-achterinfo dd, .co-achterinfo .co-kort li { font-size: 15px; line-height: 1.55; }
+  .co-achterinfo .co-kort li { padding: 0.05rem 0; }
+  .co-achterinfo dd { margin-bottom: 0.55rem; }
+  /* Twee knoppen even breed onder elkaar. */
+  .co-kaart__acties { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+  .co-raster { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .co-raster .co-polaroid.wc-story__photo--polaroid { padding: 0.5rem 0.5rem 0; }
+  .co-polaroid__labels { padding-bottom: 0.5rem; margin-top: -0.2rem; }
+  .co-raster .co-label { font-size: 0.58rem; letter-spacing: 0.12em; }
+  .co-raster .co-foto__label { font-size: 0.56rem; letter-spacing: 0.06em; }
+  .co-raster .co-polaroid__cap { font-size: 0.85rem; }
+  .co-detail { grid-template-columns: 1fr; padding-left: clamp(1.25rem, 4vw, 3.5rem); padding-right: clamp(1.25rem, 4vw, 3.5rem); }
+  .co-selectieknop { left: 0; right: 0; bottom: var(--boven-footer, 0px); width: 100%; padding: 1rem; box-shadow: 0 -4px 16px rgba(58,62,44,0.2); }
+  .co-selectieknop__ruimte { height: 3.2rem; }
+  .co-kaart__achter { padding: 1.1rem 1.2rem; }
+  .co-kaart__achter .co-kop { margin-bottom: 0.3rem; }
+  .co-kort li { padding: 0.3rem 0; }
+  .co-tab { padding: 0.65rem 0.9rem; font-size: 0.74rem; }
+}
+
+/* ---- Minder beweging ---- */
+@media (prefers-reduced-motion: reduce) {
+  .co-kaart, .co-kaart__binnen, .co-kaart--wacht { transition: none; }
+  .co-kaart { transform: none; }
+  .co-kaart__binnen, .co-kaart.is-om .co-kaart__binnen { transform: none; }
+  .co-kaart__achter { transform: none; display: none; }
+  .co-kaart.is-om .co-kaart__voor { display: none; }
+  .co-kaart.is-om .co-kaart__achter { display: flex; position: relative; inset: auto; }
+}
