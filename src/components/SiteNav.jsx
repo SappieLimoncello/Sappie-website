@@ -13,6 +13,7 @@ const LINKS = [
   { to: '/', end: true, label: 'Home' },
   { to: '/productie/', label: 'Productie' },
   { to: '/winkels-en-restaurants/', label: 'Verkooppunten' },
+  { to: '/cocktails/', label: 'Cocktails' },
   {
     to: '/reviews/', label: 'Reviews',
     children: [{ to: '/around-the-world/', label: 'Around The World' }],

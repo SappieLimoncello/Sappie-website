@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "recept-1",
+    "naam": "Recept 1",
+    "soort": "met-sappie",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "bevatAlcohol": true,
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "gram": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "gram": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "bereidingstijd": null,
+    "personen": null,
+    "lekkerMet": [],
+    "foto": null,
+    "klaar": false
+  },
+  {
+    "slug": "recept-2",
+    "naam": "Recept 2",
+    "soort": "met-sappie",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "bevatAlcohol": true,
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "gram": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "gram": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "bereidingstijd": null,
+    "personen": null,
+    "lekkerMet": [],
+    "foto": null,
+    "klaar": false
+  },
+  {
+    "slug": "recept-3",
+    "naam": "Recept 3",
+    "soort": "lekker-bij-sappie",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "bevatAlcohol": false,
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "gram": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "gram": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "bereidingstijd": null,
+    "personen": null,
+    "lekkerMet": [],
+    "foto": null,
+    "klaar": false
+  },
+  {
+    "slug": "recept-4",
+    "naam": "Recept 4",
+    "soort": "lekker-bij-sappie",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "bevatAlcohol": false,
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "gram": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "gram": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "bereidingstijd": null,
+    "personen": null,
+    "lekkerMet": [],
+    "foto": null,
+    "klaar": false
+  }
+]

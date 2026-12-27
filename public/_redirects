@@ -25,6 +25,9 @@
 /algemene-voorwaarden     /index.html  200
 /privacy-statement        /index.html  200
 /around-the-world         /index.html  200
+/cocktails                /index.html  200
+/selectie                 /index.html  200
+/cocktail-insturen        /index.html  200
 
 # Al het andere bestaat niet: echte 404 (geen "soft 404" meer).
 /*  /404.html  404

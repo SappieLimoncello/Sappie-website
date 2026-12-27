@@ -1,0 +1,501 @@
+[
+  {
+    "slug": "limoncello-spritz",
+    "naam": "Limoncello Spritz",
+    "beschrijving": "Limoncello met prosecco en soda water, zoals een Aperol spritz maar dan met limoncello.",
+    "glas": "Wijnglas",
+    "ingredienten": [
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 50,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Prosecco",
+        "hoeveelheid": 90,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Soda water",
+        "hoeveelheid": 30,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul het glas met ijs.",
+      "Schenk de limoncello erin, daarna de prosecco.",
+      "Maak af met soda water en roer één keer kort."
+    ],
+    "garnering": "Schijfje citroen, eventueel een blaadje munt",
+    "foto": {
+      "1x1": "/images/limoncello-spritz-1x1.jpg",
+      "4x3": "/images/limoncello-spritz-4x3.jpg",
+      "16x9": "/images/limoncello-spritz-16x9.jpg",
+      "alt": "Wijnglas met een gele drank, ijs en een citroenschijf, met een halve citroen ernaast op een rond tafeltje"
+    },
+    "fotoBron": {
+      "site": "Pexels",
+      "id": "7376786",
+      "url": "https://www.pexels.com/photo/7376786/",
+      "licentie": "Pexels License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-tonic",
+    "naam": "Limoncello & Tonic",
+    "beschrijving": "Een variant op de gin-tonic waarin limoncello de gin vervangt. Zoeter en minder sterk dan een gin-tonic.",
+    "glas": "Highball",
+    "ingredienten": [
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 50,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Tonic",
+        "hoeveelheid": 150,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul het glas met ijs.",
+      "Schenk de limoncello erin.",
+      "Vul aan met tonic en roer voorzichtig."
+    ],
+    "garnering": "Schijfje citroen",
+    "foto": {
+      "1x1": "/images/limoncello-tonic-1x1.jpg",
+      "4x3": "/images/limoncello-tonic-4x3.jpg",
+      "16x9": "/images/limoncello-tonic-16x9.jpg",
+      "alt": "Ballonglas met ijs, tonic, een krul citroenschil en zwarte peperkorrels, met een barlepel en citroenschijfjes ernaast"
+    },
+    "fotoBron": {
+      "site": "Pexels",
+      "id": "616834",
+      "url": "https://www.pexels.com/photo/616834/",
+      "licentie": "Pexels License",
+      "kleur": "donker"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-highball",
+    "naam": "Limoncello Highball",
+    "beschrijving": "Limoncello aangelengd met soda water, in een hoog glas met ijs.",
+    "glas": "Highball",
+    "ingredienten": [
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 60,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Soda water",
+        "hoeveelheid": 120,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul het glas met ijs.",
+      "Schenk de limoncello erin.",
+      "Vul aan met soda water en roer kort."
+    ],
+    "garnering": "Partje citroen",
+    "foto": {
+      "1x1": "/images/limoncello-highball-1x1.jpg",
+      "4x3": "/images/limoncello-highball-4x3.jpg",
+      "16x9": "/images/limoncello-highball-16x9.jpg",
+      "alt": "Close-up van een glas bruisende drank met grote citrusschijven, tegen een zwarte achtergrond"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "5aWjIt6VsAI",
+      "url": "https://unsplash.com/photos/5aWjIt6VsAI",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-martini",
+    "naam": "Limoncello Martini",
+    "beschrijving": "Wodka, limoncello en citroensap, koud geschud en zonder ijs geserveerd in een coupe.",
+    "glas": "Martiniglas of coupe",
+    "ingredienten": [
+      {
+        "naam": "Wodka",
+        "hoeveelheid": 45,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 45,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Vers citroensap",
+        "hoeveelheid": 20,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Zet het glas even in de vriezer.",
+      "Doe alles met ijs in een shaker en schud stevig.",
+      "Zeef in het koude glas."
+    ],
+    "garnering": "Citroenzeste, uitgeknepen boven het glas",
+    "foto": {
+      "1x1": "/images/limoncello-martini-1x1.jpg",
+      "4x3": "/images/limoncello-martini-4x3.jpg",
+      "16x9": "/images/limoncello-martini-16x9.jpg",
+      "alt": "Gele cocktail in een martiniglas met een suikerrand en een citroenschijf, op een houten bar"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "DXQYpYzoKAE",
+      "url": "https://unsplash.com/photos/DXQYpYzoKAE",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-moscow-mule",
+    "naam": "Limoncello Moscow Mule",
+    "beschrijving": "De Moscow Mule met wodka, gemberbier en limoen, aangevuld met limoncello.",
+    "glas": "Koperen mok of tumbler",
+    "ingredienten": [
+      {
+        "naam": "Wodka",
+        "hoeveelheid": 40,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 25,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Vers limoensap",
+        "hoeveelheid": 15,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Gemberbier",
+        "hoeveelheid": 120,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul de mok met ijs.",
+      "Schenk de wodka, limoncello en het limoensap erin.",
+      "Vul aan met gemberbier en roer kort."
+    ],
+    "garnering": "Partje limoen",
+    "foto": {
+      "1x1": "/images/limoncello-moscow-mule-1x1.jpg",
+      "4x3": "/images/limoncello-moscow-mule-4x3.jpg",
+      "16x9": "/images/limoncello-moscow-mule-16x9.jpg",
+      "alt": "Koperen beker met een limoenschijf, munt en een metalen rietje, met verse munt en limoenen ernaast"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "ZBvCx9iAyu4",
+      "url": "https://unsplash.com/photos/ZBvCx9iAyu4",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-mojito",
+    "naam": "Limoncello Mojito",
+    "beschrijving": "Een mojito waarin limoncello de suiker vervangt. Hij smaakt daardoor meer naar citroen dan een gewone mojito.",
+    "glas": "Highball",
+    "ingredienten": [
+      {
+        "naam": "Muntblaadjes",
+        "hoeveelheid": 8,
+        "eenheid": null
+      },
+      {
+        "naam": "Vers limoensap",
+        "hoeveelheid": 15,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Witte rum",
+        "hoeveelheid": 30,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 30,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Soda water",
+        "hoeveelheid": 60,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Kneus de munt licht met het limoensap in het glas.",
+      "Vul het glas met crushed ijs.",
+      "Voeg de rum en limoncello toe en roer.",
+      "Maak af met soda water."
+    ],
+    "garnering": "Takje munt",
+    "foto": {
+      "1x1": "/images/limoncello-mojito-1x1.jpg",
+      "4x3": "/images/limoncello-mojito-4x3.jpg",
+      "16x9": "/images/limoncello-mojito-16x9.jpg",
+      "alt": "Drank met veel munt en ijs in een glazen pot met een geel rietje, op een houten tafel in een bar"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "eicoRD590x4",
+      "url": "https://unsplash.com/photos/eicoRD590x4",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-collins",
+    "naam": "Limoncello Collins",
+    "beschrijving": "Een Tom Collins met limoncello erbij: gin, citroensap en soda water in een hoog glas.",
+    "glas": "Collinsglas of highball",
+    "ingredienten": [
+      {
+        "naam": "Gin",
+        "hoeveelheid": 40,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 25,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Vers citroensap",
+        "hoeveelheid": 20,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Soda water",
+        "hoeveelheid": 80,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul het glas met ijs.",
+      "Schenk de gin, limoncello en het citroensap erin en roer.",
+      "Vul aan met soda water."
+    ],
+    "garnering": "Schijfje citroen",
+    "foto": {
+      "1x1": "/images/limoncello-collins-1x1.jpg",
+      "4x3": "/images/limoncello-collins-4x3.jpg",
+      "16x9": "/images/limoncello-collins-16x9.jpg",
+      "alt": "Hoog glas met ijs, bruisende drank en munt, met halve citroenen op een houten plank"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "p5EiqkBYIEE",
+      "url": "https://unsplash.com/photos/p5EiqkBYIEE",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-gin-fizz",
+    "naam": "Limoncello Gin Fizz",
+    "beschrijving": "Gin met limoncello en limoensap, aangevuld met soda water. Zuurder dan de Collins.",
+    "glas": "Highball",
+    "ingredienten": [
+      {
+        "naam": "Gin",
+        "hoeveelheid": 45,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 15,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Vers limoensap",
+        "hoeveelheid": 15,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Soda water",
+        "hoeveelheid": 60,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Schud de gin, limoncello en het limoensap met ijs.",
+      "Zeef in een glas met vers ijs.",
+      "Vul aan met soda water."
+    ],
+    "garnering": "Schijfje limoen",
+    "foto": {
+      "1x1": "/images/limoncello-gin-fizz-1x1.jpg",
+      "4x3": "/images/limoncello-gin-fizz-4x3.jpg",
+      "16x9": "/images/limoncello-gin-fizz-16x9.jpg",
+      "alt": "Hoog glas met ijs, limoenschijfjes en munt, met limoenen en een schaal bladgroen op de achtergrond"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "U4mCZiti-aM",
+      "url": "https://unsplash.com/photos/U4mCZiti-aM",
+      "licentie": "Unsplash License",
+      "kleur": "donker"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-lemon-drop",
+    "naam": "Limoncello Lemon Drop",
+    "beschrijving": "Een variant op de Lemon Drop Martini, een zoetzure wodkacocktail die met een suikerrand wordt geserveerd.",
+    "glas": "Coupe",
+    "ingredienten": [
+      {
+        "naam": "Wodka",
+        "hoeveelheid": 40,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 20,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Vers citroensap",
+        "hoeveelheid": 20,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Suiker",
+        "hoeveelheid": null,
+        "eenheid": "voor de rand"
+      }
+    ],
+    "stappen": [
+      "Maak de rand van het glas nat met citroen en dip hem in suiker.",
+      "Schud de wodka, limoncello en het citroensap stevig met ijs.",
+      "Zeef in het glas."
+    ],
+    "garnering": "Suikerrand, eventueel een citroenzeste",
+    "foto": {
+      "1x1": "/images/limoncello-lemon-drop-1x1.jpg",
+      "4x3": "/images/limoncello-lemon-drop-4x3.jpg",
+      "16x9": "/images/limoncello-lemon-drop-16x9.jpg",
+      "alt": "Close-up van een gele cocktail in een cocktailglas met een suikerrand en een citroenschijf"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "7dBUkeZ8b44",
+      "url": "https://unsplash.com/photos/7dBUkeZ8b44",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-basil-smash",
+    "naam": "Limoncello Basil Smash",
+    "beschrijving": "Een gincocktail met verse basilicum en citroen. De basilicum wordt in de shaker gekneusd.",
+    "glas": "Tumbler",
+    "ingredienten": [
+      {
+        "naam": "Basilicumblaadjes",
+        "hoeveelheid": 8,
+        "eenheid": null
+      },
+      {
+        "naam": "Vers citroensap",
+        "hoeveelheid": 20,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Gin",
+        "hoeveelheid": 45,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 25,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Kneus de basilicum met het citroensap in de shaker.",
+      "Voeg de gin, limoncello en ijs toe en schud stevig.",
+      "Zeef dubbel (ook door een fijne zeef) in een glas met vers ijs."
+    ],
+    "garnering": "Takje basilicum",
+    "foto": {
+      "1x1": "/images/limoncello-basil-smash-1x1.jpg",
+      "4x3": "/images/limoncello-basil-smash-4x3.jpg",
+      "16x9": "/images/limoncello-basil-smash-16x9.jpg",
+      "alt": "Groene drank met een blad basilicum in een laag glas op een marmeren blad"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "5Za6biQO5Ek",
+      "url": "https://unsplash.com/photos/5Za6biQO5Ek",
+      "licentie": "Unsplash License",
+      "kleur": "donker"
+    },
+    "klaar": true
+  },
+  {
+    "slug": "limoncello-sunrise",
+    "naam": "Limoncello Sunrise",
+    "beschrijving": "Een Tequila Sunrise waarin limoncello de tequila vervangt. De grenadine zakt naar de bodem en geeft de rode onderlaag.",
+    "glas": "Highball",
+    "ingredienten": [
+      {
+        "naam": "Sappie Limoncello",
+        "hoeveelheid": 50,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Sinaasappelsap",
+        "hoeveelheid": 120,
+        "eenheid": "ml"
+      },
+      {
+        "naam": "Grenadine",
+        "hoeveelheid": 10,
+        "eenheid": "ml"
+      }
+    ],
+    "stappen": [
+      "Vul het glas met ijs.",
+      "Schenk de limoncello en het sinaasappelsap erin en roer.",
+      "Laat de grenadine langzaam langs de rand naar beneden zakken. Niet meer roeren."
+    ],
+    "garnering": "Schijfje sinaasappel",
+    "foto": {
+      "1x1": "/images/limoncello-sunrise-1x1.jpg",
+      "4x3": "/images/limoncello-sunrise-4x3.jpg",
+      "16x9": "/images/limoncello-sunrise-16x9.jpg",
+      "alt": "Oranje cocktail die onderin rood kleurt, in een geslepen glas met munt en een framboos, op een donkere tafel"
+    },
+    "fotoBron": {
+      "site": "Unsplash",
+      "id": "kgydz07mulk",
+      "url": "https://unsplash.com/photos/kgydz07mulk",
+      "licentie": "Unsplash License",
+      "kleur": "wit"
+    },
+    "klaar": true
+  }
+]

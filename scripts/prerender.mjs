@@ -37,12 +37,35 @@ const PRERENDER_ROUTES = [
   '/privacy-statement',
   '/around-the-world',
   '/iwsc-2026',
+  '/cocktails',
+  '/selectie',
+  '/cocktail-insturen',
 ];
+
+// Cocktailpagina's: één route per cocktail die klaar is (src/data/cocktails.json).
+// Concepten (klaar: false) staan niet live en krijgen dus ook geen pagina.
+const COCKTAILS = JSON.parse(readFileSync(join(ROOT, 'src', 'data', 'cocktails.json'), 'utf8'))
+  .filter((c) => c.klaar);
+for (const c of COCKTAILS) PRERENDER_ROUTES.push(`/cocktails/${c.slug}`);
+
+// Het cocktailoverzicht en elke klare cocktail komen in dist/sitemap.xml.
+// /selectie/ en /cocktail-insturen/ niet.
+function vulSitemapAan() {
+  if (!COCKTAILS.length) return;
+  const SITE = 'https://www.sappie-limoncello.nl';
+  const extra = ['/cocktails/', ...COCKTAILS.map((c) => `/cocktails/${c.slug}/`)];
+  const pad = join(DIST, 'sitemap.xml');
+  const xml = readFileSync(pad, 'utf8');
+  const regels = extra.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n');
+  writeFileSync(pad, xml.replace('</urlset>', `${regels}\n</urlset>`));
+  console.log(`  ✓ sitemap: ${extra.length} pagina('s) toegevoegd`);
+}
 
 // Route -> reden waarom die bewust geen platte HTML krijgt.
 const EXCLUDED_ROUTES = {
   '/welkom': 'redirect naar /welkom-bij-sappie, geen eigen inhoud',
   '/sirooptestomgeving': 'tijdelijke testomgeving om te delen, bewust niet vindbaar voor crawlers',
+  '/cocktails/:slug': 'elke klare cocktail staat los in PRERENDER_ROUTES (uit src/data/cocktails.json)',
   '*': 'vangnet voor onbekende adressen; wordt apart als dist/404.html geprerenderd',
 };
 
@@ -123,6 +146,7 @@ async function prerenderRoute(browser, route, outFile) {
 
 async function main() {
   checkRoutesAccountedFor();
+  vulSitemapAan();
 
   // Eén stringcommando i.p.v. een args-array: Node waarschuwt (DEP0190) dat
   // argumenten bij shell:true niet escaped worden — hier ongevaarlijk omdat

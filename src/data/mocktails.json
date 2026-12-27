@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "mocktail-1",
+    "naam": "Mocktail 1",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "glas": "[Placeholder]",
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "hoeveelheid": null,
+        "eenheid": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "hoeveelheid": null,
+        "eenheid": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "garnering": "[Placeholder]",
+    "foto": null,
+    "klaar": false
+  },
+  {
+    "slug": "mocktail-2",
+    "naam": "Mocktail 2",
+    "beschrijving": "[Placeholder] Korte beschrijving.",
+    "glas": "[Placeholder]",
+    "ingredienten": [
+      {
+        "naam": "[Ingrediënt 1]",
+        "hoeveelheid": null,
+        "eenheid": null
+      },
+      {
+        "naam": "[Ingrediënt 2]",
+        "hoeveelheid": null,
+        "eenheid": null
+      }
+    ],
+    "stappen": [
+      "[Placeholder] Stap 1.",
+      "[Placeholder] Stap 2."
+    ],
+    "garnering": "[Placeholder]",
+    "foto": null,
+    "klaar": false
+  }
+]
