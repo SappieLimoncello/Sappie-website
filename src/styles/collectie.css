@@ -188,6 +188,15 @@ a.co-fotobron:hover { text-decoration: underline; }
   transition: transform 280ms ease;
 }
 .co-kaart--wacht.is-sleep { transition: none; }
+/* De kaart erachter is nooit hoger dan de voorste: anders steekt zijn tekst
+   eronder uit en valt hij over de knoppen. Zijn tekst komt pas op als je de
+   voorste wegveegt (--groei loopt dan van 0 naar 1). */
+.co-kaart--wacht { bottom: 0; display: flex; flex-direction: column; }
+.co-kaart--wacht .co-kaart__polaroid { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.co-kaart--wacht .co-polaroid__cap,
+.co-kaart--wacht .co-polaroid__labels { opacity: var(--groei, 0); }
+/* Ruimte tussen de stapel en de knoppen, zodat de rand erachter er niet tegenaan zit. */
+@media (max-width: 759px) { .co-stapel .co-stapel__knoppen { margin-top: 2.4rem; } }
 @media (min-width: 760px) { .co-kaart--wacht { display: none; } }
 /* Foto's niet los meeslepen: de hele kaart wordt gepakt. */
 .co-kaart img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
