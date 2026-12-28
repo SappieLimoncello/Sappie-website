@@ -231,6 +231,7 @@ function SiteFooter() {
           <Link to="/" className="foot__link">Home</Link>
           <Link to="/productie/" className="foot__link">Productie</Link>
           <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/relatiegeschenken/" className="foot__link">Relatiegeschenken</Link>
           <Link to="/cocktails/" className="foot__link">Cocktails</Link>
           <Link to="/reviews/" className="foot__link">Reviews</Link>
           <Link to="/contact/" className="foot__link">Contact</Link>

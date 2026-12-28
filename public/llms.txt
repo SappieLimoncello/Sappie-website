@@ -8,6 +8,7 @@ Sappie wordt gemaakt door Jesse & Oscar. Naast limoncello maakt Sappie ook een c
 
 - [Limoncello bestellen](https://www.sappie-limoncello.nl/bestellen/): rechtstreeks bestellen als bedrijf, levering op aanvraag
 - [Verkooppunten](https://www.sappie-limoncello.nl/winkels-en-restaurants/): slijterijen en restaurants waar Sappie te koop is, met kaart
+- [Relatiegeschenken](https://www.sappie-limoncello.nl/relatiegeschenken/): Sappie als relatiegeschenk of kerstcadeau, in flessen van 250 en 500 ml, met eigen label of waxstempel, offerte vanaf 25 flessen
 
 ## Meer over Sappie
 

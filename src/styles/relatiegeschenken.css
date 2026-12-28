@@ -1,0 +1,81 @@
+/* Relatiegeschenken: polaroid waarin je door meerdere foto's klikt.
+   Knoppen in dezelfde stijl als de afspeelknop op de productiepagina. */
+.rg-slider__venster { position: relative; }
+.rg-slider__knop {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 33px; height: 33px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--lucht-blauw) 75%, transparent); color: var(--olijf-zwart);
+  box-shadow: 0 4px 14px rgba(58,62,44,0.3);
+  transition: filter 140ms ease;
+}
+.rg-slider__knop:hover { filter: brightness(0.94); }
+.rg-slider__knop:focus-visible { outline: 3px solid var(--utrecht-rood); outline-offset: 3px; }
+.rg-slider__knop--vorige { left: 0.75rem; }
+.rg-slider__knop--volgende { right: 0.75rem; }
+
+/* Bolletjes in de onderrand van de polaroid. */
+.rg-slider__bolletjes { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+.rg-slider__bolletje {
+  width: 10px; height: 10px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+  background: color-mix(in srgb, var(--olijf-zwart) 30%, transparent);
+}
+.rg-slider__bolletje.is-actief { background: var(--olijf-zwart); }
+
+@media (max-width: 760px) {
+  .rg-slider__knop { width: 29px; height: 29px; }
+  /* Zelfde onderrand als de andere polaroids (11px): kleinere bolletjes. */
+  figure.prodpolaroid .rg-slider__bolletjes { padding: 0; height: 11px; gap: 0.35rem; }
+  .rg-slider__bolletje { width: 6px; height: 6px; }
+}
+
+/* Staande polaroid (9:16) voor een Instagram-video. Smaller, zodat hij niet
+   hoger wordt dan de andere blokken. */
+.tlstep--bare .prodpolaroid--staand { max-width: 300px; }
+.prodpolaroid--staand .prodpolaroid__placeholder,
+.prodpolaroid--staand.wc-story__photo--polaroid .wc-story__img { aspect-ratio: 9 / 16; }
+.prodpolaroid--staand .prodpolaroid__label { text-align: center; padding: 0 1.2rem; }
+/* Twee staande polaroids naast elkaar (foto en video), tegengesteld gekanteld;
+   de rechter iets lager, zoals losjes neergelegd. */
+.rg-duo { display: flex; justify-content: center; align-items: flex-start; width: 100%; }
+.rg-duo .prodpolaroid--staand { flex: 1 1 0; min-width: 0; max-width: 265px; margin: 0; }
+/* De gele schuift iets over de groene heen en hangt net wat lager. */
+.rg-duo .prodpolaroid--rechts { margin-top: 1rem; margin-left: -0.3rem; position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .rg-duo .prodpolaroid--staand { max-width: 190px; }
+  .rg-duo .prodpolaroid--rechts { margin-top: 0.7rem; margin-left: -0.2rem; }
+  /* Op mobiel kantelen polaroids normaal niet; hier wel, licht, anders oogt het stijf. */
+  .rg-duo figure.prodpolaroid--links.wc-story__photo--polaroid { transform: rotate(-2deg); }
+  .rg-duo figure.prodpolaroid--rechts.wc-story__photo--polaroid { transform: rotate(2deg); }
+}
+
+/* Blok 01: de twee flesmaten iets minder hoog dan de video-polaroids (2:3). */
+.rg-duo--laag .prodpolaroid--staand.wc-story__photo--polaroid .wc-story__img { aspect-ratio: 2 / 3; }
+/* Inhoud van de fles midden in de onderrand van de polaroid. */
+.prodpolaroid .wc-story__cap.prodpolaroid__inhoud { font-size: 0.9rem; }
+@media (max-width: 760px) { .prodpolaroid .wc-story__cap.prodpolaroid__inhoud { font-size: 0.65rem; white-space: nowrap; } }
+
+/* Offerteaanvraag: link in de tekst die de pop-up opent, en de pop-up zelf. */
+.rg-offerte { max-width: 1000px; }
+.rg-offerte .reviewmodal__info { padding-top: clamp(2.4rem, 4vw, 2.6rem); }
+.rg-offerte__keuze { display: flex; flex-direction: column; gap: 0.4rem; }
+.rg-offerte__optie { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.8rem; border: none; background: var(--warm-wit); font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.rg-offerte__optie input { position: absolute; opacity: 0; pointer-events: none; }
+.rg-offerte__optie.is-actief { background: var(--citroengeel); }
+/* Geen rand na een klik; alleen bij bedienen met het toetsenbord. */
+.rg-offerte__optie:has(input:focus-visible) { outline: 2px solid var(--olijf-zwart); outline-offset: 2px; }
+.rg-offerte .consent__box:focus { outline: none; }
+.rg-offerte .consent__box:focus-visible { outline: 2px solid var(--olijf-zwart); outline-offset: 2px; }
+.rg-offerte__vinkjes .consent { margin-top: 0.45rem; }
+.rg-offerte { grid-template-rows: 1fr auto; }
+.rg-offerte .reviewmodal__cart { grid-column: 1; grid-row: 1; }
+.rg-offerte .reviewmodal__info { grid-column: 2; grid-row: 1 / span 2; }
+.rg-offerte__verstuur { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; background: var(--zand); padding: 0 clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.25rem); }
+.rg-offerte .field__textarea { min-height: 90px; }
+.rg-offerte__honing { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 700px) {
+  .rg-offerte .cform__grid { grid-template-columns: 1fr; }
+  .rg-offerte .reviewmodal__cart, .rg-offerte .reviewmodal__info, .rg-offerte__verstuur { grid-column: 1; grid-row: auto; }
+  .rg-offerte__verstuur { background: var(--lucht-blauw); }
+}
+.rg-offerte__hint { font-size: 0.76rem; font-weight: 600; color: var(--olijf-zwart); opacity: 0.75; }

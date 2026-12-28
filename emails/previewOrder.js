@@ -3,9 +3,9 @@
 export const PREVIEW_ORDER = {
   cartItems: [
     { name: 'Klassiek Sappie', ml: '500ml', price: 18.50, qty: 2 },
-    { name: 'Klein Sappie', ml: '100ml', price: 5.50, qty: 3 },
+    { name: 'Klein Sappie', ml: '250ml', price: 9.50, qty: 3 },
   ],
-  subtotal: 2 * 18.50 + 3 * 5.50,
+  subtotal: 2 * 18.50 + 3 * 9.50,
   btwRate: 0.21,
   form: {
     naam: 'Jan Jansen',

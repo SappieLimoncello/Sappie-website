@@ -15,10 +15,11 @@ const PRODUCTS = [
     key: 'klein',
     variant: 'geel',
     name: 'Klein Sappie',
-    ml: '100ml',
-    alt: 'Kleine fles Sappie limoncello (100 ml) met citroenen tussen groene planten',
+    ml: '250ml',
+    alt: 'Fles Sappie limoncello met citroenen tussen groene planten',
     text: 'De kleinste van onze flesjes, ideaal voor in cadeau- of kerstpakketten.',
-    price: '5,50',
+    price: '9,50',
+    badge: true,
   },
   {
     key: 'klassiek',
@@ -29,15 +30,6 @@ const PRODUCTS = [
     text: 'Onze klassieke halve liter fles, zoals verkrijgbaar bij de winkels en slijterijen.',
     price: '18,50',
     badge: true,
-  },
-  {
-    key: 'groot',
-    variant: 'sage',
-    name: 'Groot Sappie',
-    ml: '1000ml',
-    alt: 'Grote fles Sappie limoncello (1000 ml) met citroenen tussen groene planten',
-    text: 'Een liter Sappie, voor jezelf of om uit te delen aan vrienden en familie.',
-    price: '32,95',
   },
 ];
 
@@ -83,12 +75,12 @@ function formatPrice(value) {
 
 function ProductGrid({ qty, onChange }) {
   return (
-    <div className="shop__grid">
+    <div className="shop__grid shop__grid--twee">
       {PRODUCTS.map((p) => (
         <div key={p.key} className={`prod prod--${p.variant}`}>
           <div className="prod__photo">
             {/* Voorlopig dezelfde foto voor alle formaten; de alt noemt het formaat. */}
-            <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt={p.alt} className="prod__img" />
+            <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 600px" alt={p.alt} className="prod__img" />
             {p.badge && <img src={iwsc93} alt={IWSC_BADGE_ALT} className="prod__badge" />}
           </div>
           <div className={`prod__body prod__body--${p.variant}`}>
@@ -394,6 +386,7 @@ function SiteFooter() {
           <Link to="/" className="foot__link">Home</Link>
           <Link to="/productie/" className="foot__link">Productie</Link>
           <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/relatiegeschenken/" className="foot__link">Relatiegeschenken</Link>
           <Link to="/cocktails/" className="foot__link">Cocktails</Link>
           <Link to="/reviews/" className="foot__link">Reviews</Link>
           <Link to="/contact/" className="foot__link">Contact</Link>
@@ -420,12 +413,12 @@ function SiteFooter() {
 export default function Bestelformulier() {
   usePageMeta({
     title: 'Zakelijk bestellen | Sappie Limoncello',
-    description: 'Als bedrijf kun je Sappie limoncello rechtstreeks bij ons bestellen, in flessen van 100, 500 en 1000 ml.',
+    description: 'Als bedrijf kun je Sappie limoncello rechtstreeks bij ons bestellen, in flessen van 250 en 500 ml.',
     path: '/bestellen/',
   });
   const [showForm, setShowForm] = useState(false);
   const [showReview, setShowReview] = useState(false);
-  const [qty, setQty] = useState({ klein: 0, klassiek: 0, groot: 0 });
+  const [qty, setQty] = useState({ klein: 0, klassiek: 0 });
   const [form, setForm] = useState({
     naam: '', email: '', telefoon: '', bedrijf: '', kvk: '', btw: '', opmerkingen: '',
   });
