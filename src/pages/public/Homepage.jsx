@@ -4,6 +4,7 @@ import { Instagram } from 'lucide-react';
 import { SiteNav } from '../../components/SiteNav.jsx';
 import '../../styles/homepage.css';
 import iwsc93 from '../../assets/badges/sappie-limoncello-iwsc-2026-93-punten.png';
+import waxstempel from '../../assets/badges/sappie-limoncello-waxstempel-wit.png';
 import { Foto } from '../../components/Foto.jsx';
 import { FOTOS, IWSC_BADGE_ALT, OG } from '../../lib/fotos';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -192,21 +193,22 @@ function VariantWerf() {
           van de onderstaande producten om naar de bestelpagina te gaan. Als particulier kun je
           ons Sappie vinden bij een van onze verschillende <Link to="/winkels-en-restaurants/">verkooppunten in Utrecht</Link>.
         </p>
-        <div className="shop__grid">
+        <div className="shop__grid shop__grid--twee">
           <Link to="/bestellen/" className="prod prod--geel">
             <div className="prod__photo">
-              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Kleine fles Sappie limoncello (100 ml) met citroenen tussen groene planten" className="prod__img" />
+              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 600px" alt="Fles Sappie limoncello met citroenen tussen groene planten" className="prod__img" />
+              <img src={iwsc93} alt={IWSC_BADGE_ALT} className="prod__badge" />
             </div>
             <div className="prod__body prod__body--geel">
-              <h3 className="prod__name">Klein Sappie <span className="prod__ml">- 100ml</span></h3>
+              <h3 className="prod__name">Klein Sappie <span className="prod__ml">- 250ml</span></h3>
               <p className="prod__text">De kleinste van onze flesjes, ideaal voor in cadeau- of kerstpakketten.</p>
-              <p className="prod__price">&euro;5,50</p>
+              <p className="prod__price">&euro;9,50</p>
               <p className="prod__vat">(exclusief BTW)</p>
             </div>
           </Link>
           <Link to="/bestellen/" className="prod prod--blauw">
             <div className="prod__photo">
-              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Klassieke fles Sappie limoncello (500 ml) met citroenen tussen groene planten" className="prod__img" />
+              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 600px" alt="Klassieke fles Sappie limoncello (500 ml) met citroenen tussen groene planten" className="prod__img" />
               <img src={iwsc93} alt={IWSC_BADGE_ALT} className="prod__badge" />
             </div>
             <div className="prod__body prod__body--blauw">
@@ -216,23 +218,7 @@ function VariantWerf() {
               <p className="prod__vat">(exclusief BTW)</p>
             </div>
           </Link>
-          <Link to="/bestellen/" className="prod prod--sage">
-            <div className="prod__photo">
-              <Foto foto={FOTOS.fles} sizes="(max-width: 760px) 100vw, 400px" alt="Grote fles Sappie limoncello (1000 ml) met citroenen tussen groene planten" className="prod__img" />
-            </div>
-            <div className="prod__body prod__body--sage">
-              <h3 className="prod__name">Groot Sappie <span className="prod__ml">- 1000ml</span></h3>
-              <p className="prod__text">Een liter Sappie, voor jezelf of om uit te delen aan vrienden en familie.</p>
-              <p className="prod__price">&euro;32,95</p>
-              <p className="prod__vat">(exclusief BTW)</p>
-            </div>
-          </Link>
         </div>
-        <p className="shop__intro shop__more">
-          <Link to="/welkom-bij-sappie/">Zo serveer je Sappie het lekkerst</Link>
-          <br />
-          <Link to="/cocktails/">Cocktails met Sappie</Link>
-        </p>
       </section>
     </>
   );
@@ -241,7 +227,7 @@ function VariantWerf() {
 function MakersFoto() {
   return (
     <figure className="hp-story__photo">
-      <img src={iwsc93} alt={IWSC_BADGE_ALT} className="hp-story__badge" />
+      <img src={waxstempel} alt="" className="hp-story__badge" />
       <Foto foto={FOTOS.makersDomtuin} sizes="(max-width: 760px) 100vw, 600px" alt="Oscar en Jesse, de makers van Sappie limoncello, in de Domtuin in Utrecht" className="hp-story__img" />
       <figcaption className="hp-story__cap">Oscar &amp; Jesse</figcaption>
     </figure>
@@ -254,30 +240,17 @@ function MakersVerhaal() {
       <h2 className="hp-story__title">Wie maakt mijn <span className="hl-geel">Sappie</span> eigenlijk?</h2>
       <MakersFoto />
       <div className="hp-story__body">
-        <p className="hp-story__name">Jesse van de Veen</p>
+        <p className="hp-story__name">Wij zijn Oscar &amp; Jesse</p>
         <p>
-          Ciao! Ik ben Jesse, medeoprichter van Sappie. Ik werk al meer dan 3 jaar in de wondere
-          wereld van de slijterij, bij de Una M&aacute;s in Utrecht. In deze tijd heb ik de nodige
-          limoncello&rsquo;s geproefd om te weten wat er nodig is om een citroen &eacute;cht tot
-          leven te brengen. Naast mijn liefde voor smaak heb ik een passie voor taal. Bij Sappie
-          houd ik me daarom veel bezig met marketing, communicatie en eigenlijk alles wat er om
-          het goudgele flesje heen draait voor de verkoop.
+          Ciao! Wij zijn Oscar en Jesse, samen de oprichters van Sappie. Oscar is adviseur
+          ruimtelijke ordening bij Oranje Uil en regelt bij Sappie alles achter de schermen:
+          de inkoop, de administratie en de website. Jesse heeft meer dan drie jaar ervaring
+          bij slijterij Una M&aacute;s in Utrecht en proefde daar genoeg limoncello&rsquo;s om
+          te weten wat een drankje &eacute;cht lekker maakt. Hij doet de marketing, de
+          communicatie en de verkoop.
         </p>
         <p>
-          Ik ben ambitieus en fiets als fijnproever door het leven. Elke dag moet smaken alsof je
-          verse citroenrasp aan je vingers ruikt. Niets minder! Ook gezelligheid vertaal ik maar al
-          te graag naar een goede borrel; misschien dat Oscar en ik daarom vaak in de gelegenheid
-          zijn om over onze limoncello te praten&hellip; Proost!
-        </p>
-        <p className="hp-story__name">Oscar den Uijl</p>
-        <p>
-          Hoi! Ik ben Oscar, tevens medeoprichter van Sappie. Overdag werk ik als adviseur
-          ruimtelijke ordening bij Oranje Uil en binnen Sappie houd ik me bezig met alles achter
-          de schermen: van de inkoop en administratie tot de website en de dagelijkse organisatie.
-        </p>
-        <p>
-          Ik hou ervan om dingen goed te regelen en hoop Sappie zo verder te kunnen laten groeien.
-          In mijn vrije tijd sport ik graag, maar nog liever sluit ik aan bij een goeie borrel.
+          Wat we delen is een zwak voor smaak en voor een goede borrel. Proost!
         </p>
       </div>
     </section>
@@ -308,6 +281,7 @@ function SiteFooter() {
           <Link to="/" className="foot__link">Home</Link>
           <Link to="/productie/" className="foot__link">Productie</Link>
           <Link to="/winkels-en-restaurants/" className="foot__link">Verkooppunten</Link>
+          <Link to="/relatiegeschenken/" className="foot__link">Relatiegeschenken</Link>
           <Link to="/cocktails/" className="foot__link">Cocktails</Link>
           <Link to="/reviews/" className="foot__link">Reviews</Link>
           <Link to="/contact/" className="foot__link">Contact</Link>

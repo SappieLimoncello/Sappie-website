@@ -21,6 +21,7 @@ import NotFound from './pages/public/NotFound.jsx';
 // Niet lazy: een lazy route met <Suspense> laat de hydratie van de vooraf
 // gemaakte HTML mislukken (die mist de Suspense-markeringen). mapbox-gl zit
 // via AroundTheWorld toch al in de hoofdbundel.
+import Relatiegeschenken from './pages/public/Relatiegeschenken.jsx';
 import WinkelsEnRestaurants from './pages/public/WinkelsEnRestaurants.jsx';
 
 // Fallback tijdens het laden van die mapbox-gl-chunk: zonder dit voelt de
@@ -79,6 +80,7 @@ export default function App() {
           <Route path="/cocktail-insturen" element={<CocktailInsturen />} />
           {/* Nog zonder inhoud; bewust niet in het hoofdmenu. */}
           <Route path="/iwsc-2026" element={<Iwsc2026 />} />
+          <Route path="/relatiegeschenken" element={<Relatiegeschenken />} />
           {/* Elk onbekend adres. Wordt als dist/404.html geprerenderd (status 404 via _redirects). */}
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -16,6 +16,19 @@
   gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 @media (max-width: 760px) { .shop__grid { grid-template-columns: 1fr; } }
+/* Twee producten (250 en 500 ml): twee bredere kaarten. */
+.shop__grid.shop__grid--twee { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .shop__grid.shop__grid--twee { grid-template-columns: 1fr; } }
+/* Bestelpagina met twee kaarten: zelfde opbouw als de homepage. IWSC-sticker even groot en op dezelfde plek. */
+.shop__row .shop__grid--twee .prod__badge { width: clamp(69px, 15.1%, 104px); top: 14px; right: 14px; }
+/* Desktop: foto lager (16:9) en een compacter tekstvak eronder. */
+@media (min-width: 761px) {
+  .shop__row .shop__grid--twee .prod__photo { aspect-ratio: 16 / 9; }
+  .shop__row .shop__grid--twee .prod__badge { width: 104px; }
+  .shop__row .shop__grid--twee .prod__body { gap: 0.25rem; padding: 0.9rem 1.25rem 0.75rem; }
+  .shop__row .shop__grid--twee .prod__pricerow { margin-top: 0.3rem; }
+  .shop__row .shop__grid--twee .prod__vat { margin-top: -0.3rem; }
+}
 .shop__row {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 322px);
   align-items: stretch; gap: clamp(1.25rem, 2.5vw, 2rem);

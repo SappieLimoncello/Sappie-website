@@ -10,9 +10,8 @@ const BTW_RATE = 0.21;
 // browser) zodat een aangepast bedrag in de aanvraag niet in de mails belandt.
 // Bij een prijswijziging in Bestelformulier.jsx moet deze lijst ook worden bijgewerkt.
 const PRODUCTS = {
-  klein: { name: 'Klein Sappie', ml: '100ml', price: 5.50 },
+  klein: { name: 'Klein Sappie', ml: '250ml', price: 9.50 },
   klassiek: { name: 'Klassiek Sappie', ml: '500ml', price: 18.50 },
-  groot: { name: 'Groot Sappie', ml: '1000ml', price: 32.95 },
 };
 
 function isValidEmail(value) {

@@ -40,6 +40,7 @@ const PRERENDER_ROUTES = [
   '/cocktails',
   '/selectie',
   '/cocktail-insturen',
+  '/relatiegeschenken',
 ];
 
 // Cocktailpagina's: één route per cocktail die klaar is (src/data/cocktails.json).

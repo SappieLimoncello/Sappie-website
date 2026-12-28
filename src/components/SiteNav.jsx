@@ -12,7 +12,10 @@ const mobileLinkClass = ({ isActive }) =>
 const LINKS = [
   { to: '/', end: true, label: 'Home' },
   { to: '/productie/', label: 'Productie' },
-  { to: '/winkels-en-restaurants/', label: 'Verkooppunten' },
+  {
+    to: '/winkels-en-restaurants/', label: 'Verkooppunten',
+    children: [{ to: '/relatiegeschenken/', label: 'Relatiegeschenken' }],
+  },
   { to: '/cocktails/', label: 'Cocktails' },
   {
     to: '/reviews/', label: 'Reviews',

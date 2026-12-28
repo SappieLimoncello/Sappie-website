@@ -317,11 +317,21 @@
 }
 .shop__intro a,
 .panel__text a { text-decoration: underline; }
-/* Tekstlink onder de productkaarten: zelfde stijl als .shop__intro, ruimte erboven. */
-.shop__intro.shop__more { margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; }
 .shop__grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+/* Homepage: twee producten, dus twee bredere kaarten. */
+.shop--home .shop__grid--twee { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .shop--home .shop__grid--twee { grid-template-columns: 1fr; } }
+/* IWSC-sticker op beide kaarten: iets kleiner en dichter in de hoek rechtsboven. */
+.shop--home .shop__grid--twee .prod__badge { width: clamp(69px, 15.1%, 104px); top: 14px; right: 14px; }
+/* Bredere kaarten: foto lager (16:9 i.p.v. 4:3) en een compacter tekstvak eronder. Alleen desktop. */
+@media (min-width: 761px) {
+  .shop--home .shop__grid--twee .prod__photo { aspect-ratio: 16 / 9; }
+  .shop--home .shop__grid--twee .prod__body { gap: 0.25rem; padding: 0.9rem 1.25rem 0.75rem; }
+  .shop--home .shop__grid--twee .prod__price { margin-top: 0.3rem; }
+  .shop--home .shop__grid--twee .prod__vat { margin-top: -0.3rem; }
 }
 @media (max-width: 760px) {
   .shop__grid { grid-template-columns: 1fr; }
@@ -395,7 +405,7 @@
 .hp-story__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .hp-story__badge {
   position: absolute; top: 0.8rem; right: 0.8rem; transform: translate(50%, -50%) rotate(10deg);
-  width: clamp(77px, 16.8%, 115px); height: auto; z-index: 2;
+  width: clamp(96px, 21%, 144px); height: auto; z-index: 2;
   filter: drop-shadow(0 2px 5px rgba(0,0,0,0.4));
 }
 .hp-story__cap {
@@ -415,6 +425,8 @@
 .hp-story__body p.hp-story__name:first-child { margin-top: 0; }
 @media (min-width: 760px) {
   .hp-story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: clamp(2rem, 4vw, 3.5rem); }
+  /* Zelfde zijmarges als de tijdlijn op de productiepagina (.prodtl), zodat de tekst niet tegen de rand staat. */
+  .hp-story { padding-left: clamp(1.5rem, 11vw, 9.375rem); padding-right: clamp(1.5rem, 11vw, 9.375rem); }
   .hp-story__title { grid-column: 1 / -1; }
   .hp-story__photo { width: 98%; max-width: 646px; margin: 1.6rem auto 0; grid-column: 2; grid-row: 2; }
   .hp-story__body { grid-column: 1; grid-row: 2; }
