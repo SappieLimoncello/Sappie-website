@@ -6,68 +6,77 @@ import { useRandomMark } from '../../hooks/useRandomMark';
 import '../../styles/reviews.css';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
-const THEMES = ['geel', 'blauw', 'creme', 'sage', 'groen'];
+// Crème lijkt veel op de achtergrond, dus die komt maar één keer per negen kaarten terug.
+const THEMES = ['geel', 'blauw', 'sage', 'groen', 'blauw', 'geel', 'groen', 'sage', 'creme'];
+const PALET = ['geel', 'blauw', 'sage', 'groen', 'creme'];
 const SIZES = ['normal', 'tall', 'short'];
 
 const RAW_REVIEWS = [
-  { name: 'Roan Faber', when: '20 uur geleden', text: 'Het is echt een hele lekkere limoncello. De beste die ik tot nu toe heb gedronken. Leuk ook dat het echt vanuit Utrecht komt.' },
-  { name: 'Nina Dresselhuys', when: 'een dag geleden', text: 'Zeer lekkere limoncello, zeker aan te raden!!!!!' },
-  { name: 'Dr. de Wit', when: 'een week geleden', text: 'De limonade is erg lekker 😊' },
-  { name: 'Mike Meijer', when: 'een week geleden', text: 'Ik heb de siroop nu een paar keer gehad en ik ben er dol op. Vooral lekker met een beetje koolzuurhoudend water. Top mannen!' },
-  { name: 'Casper Bergenhenegouwen', when: 'een week geleden', text: 'Lekker, goed te nippen en te shotten. Zowel warm als koud smaakvol. Mijn nieuwe favoriet, en dan ook nog eens uit Utreg!!!' },
-  { name: 'Machteld Menkveld', when: 'een week geleden', text: 'Deze fles werd aangeraden bij de una mas, we hebben dit cadeau gegeven aan vrienden die in Utrecht zijn komen wonen. Super tevens met deze heerlijke limoncello, gaan we zeker vaker halen!' },
-  { name: 'arjen blok', when: 'een week geleden', text: 'Leuk dat je van die bijpassende citroenglazen hebt, past mooi bij het product' },
-  { name: 'Mik', when: '3 weken geleden', text: 'Попробовал Лимончелло у ребят - очень вкусно, оригинальный букет! Рекомендую, даже лучше чем в Неаполе!' },
-  { name: 'Zindaba Juliet Chongwe', when: '4 weken geleden', text: "It's such a nice taste, easy on the mouth and lovely flavor. Hope to try it again" },
-  { name: 'federico cioci', when: '4 weken geleden', text: 'Limoncello squisito, dal sapore estremamente delicato e raffinato. Davvero fantastico! 👏' },
-  { name: 'niels seriere', when: 'een maand geleden', text: 'Ik heb meerdere keren zelf limoncello gemaakt maar deze was echt lekker. Ik heb met de maker gepraat en ik was echt onder de indruk. Hij wist alles en ik ga zeker vaker kopen' },
-  { name: 'Martijn Sterk', when: 'een maand geleden', text: 'Smaakt goed, en een leuk lokaal product!' },
-  { name: 'Timothy Davis', when: 'een maand geleden', text: "Best limoncello I've had in the Netherlands" },
-  { name: 'Andrea Kenter', when: '8 maanden geleden', text: 'Delicious limoncello, perfectly balanced between tart and fresh. Made in Utrecht of real Amalfi lemons!' },
-  { name: 'Lauren Magcalas', when: '5 maanden geleden', text: 'Very easy to drink!' },
-  { name: 'nicole el murr', when: '8 maanden geleden', text: 'great limoncello from utrecht!!' },
-  { name: 'Jochem van Iterson', when: '2 maanden geleden', text: 'Deze limoncello is echt top! Lekker fris en goed in balans. Ik raad dit lokale product uit Utrecht zeker aan!' },
-  { name: 'Marco Jonkers', when: 'een maand geleden', text: 'De beste limoncello uit de regio!' },
-  { name: 'Evert ten Ham', when: 'een maand geleden', text: 'Eindelijk een limoncello, die niet alcoholisch proeft.' },
-  { name: 'Jeffrey de Boer', when: '17 uur geleden', text: 'Hadden in een kwartier een fles op. Lekker fris en zacht. Waren er zeer over te spreken.' },
-  { name: 'Algernon Yearwood', when: 'een week geleden', text: 'Vandaag fles open gebroken. Heerlijk bij de bbq! Lekker fris en smaakvol!' },
-  { name: 'Rob Jansen', when: 'een maand geleden', text: 'Na jaren zoeken naar een echte goeie limoncello, heb ik er eindelijk een gevonden. Zacht van smaak, een mooie balans van zoet en zuur!' },
-  { name: 'Vera ten', when: '8 maanden geleden', text: 'Limoncello gemaakt van echte Amalfi citroenen, erg lekker!' },
-  { name: 'Theo van den Broek', when: '7 maanden geleden', text: 'Deze is de moeite wel waard' },
-  { name: 'Jacobien Taheij', when: '7 maanden geleden', text: 'Heerlijke, unieke smaak!' },
-  { name: 'Hester Schneider', when: '7 maanden geleden', text: 'Boem! Wat een smaakexplosie' },
-  { name: 'Cami Tak', when: '8 maanden geleden', text: 'Dit noem ik nou genieten' },
-  { name: 'tygo nieuwveen', when: 'een maand geleden', text: 'Vorige week ontkurkt toen het erg warm was en ik was blij verrast! Hij is erg fris en zoet! Erg lekker als die ijskoud gedronken wordt.' },
-  { name: 'Chris Overduin', when: 'een maand geleden', text: 'Ambachtelijk en puur, precies hoe limoncello hoort te zijn.' },
-  { name: 'Felix Maas', when: '7 maanden geleden', text: 'Heerlijke Limoncello, heb er al een hoop glaasjes van op!' },
-  { name: 'Norine El Ghazi', when: '6 maanden geleden', text: 'Lekker drankje, niets meer aan doen!' },
-  { name: 'Lynke Hemstra', when: '7 maanden geleden', text: 'Hele lekkere limoncello, echt een aanrader!' },
-  { name: 'Josephine W', when: '8 maanden geleden', text: 'Heerlijk zachte, lokaal geproduceerde limoncello die het beste smaakt als je hem ijskoud drinkt. Ook origineel om cadeau te geven!' },
-  { name: 'Wendy Disseldorp', when: '7 maanden geleden', text: 'Mooie smaak, Sappie limoncello! Zacht, vol, tintelend.' },
-  { name: 'Josephine Hilberink', when: '7 maanden geleden', text: 'Mijn favoriete limoncello-merk! :)' },
-  { name: 'Muriël Maas', when: '6 maanden geleden', text: 'Heerlijk! Ik heb gelijk zin in de zomer!' },
-  { name: 'Diederik Roest', when: '7 maanden geleden', text: 'Echte handgemaakte limoncello, met een heerlijke, complexe smaak! En dat lokaal en met passie geproduceerd.' },
-  { name: 'Max Nierkes', when: '5 maanden geleden', text: 'Ontzettend lekkere limoncello, het brandt niet en heerlijk om te nippen' },
-  { name: 'Joris Liesveld', when: '7 maanden geleden', text: 'Erg lekkere en stroperige limoncello. Ook leuk dat het echt in Utrecht gemaakt wordt.' },
-  { name: 'Iris Dijksman', when: '7 maanden geleden', text: 'Heerlijke limoncello van Utrechtse bodem. Je proeft dat het handgemaakt is! Enorm lekker.' },
-  { name: 'Mine Pagie', when: '7 maanden geleden', text: 'Heerlijk, nog nooit zulke lekkere limoncello gedronken' },
-  { name: 'Gert-Jan van de Veen', when: '7 maanden geleden', text: 'Nog niet eerder zo’n lekkere limoncello gedronken. Je moet er nu nog wel even voor naar het mooie "Utereg" rijden, maar dat is het zeker waard.' },
-  { name: 'Niek van Engelen', when: '7 maanden geleden', text: 'Ik heb wel eens eerder limoncello gehad, maar dit slaat alles. Maar serieus, echt heerlijke limoncello. Drinkt heerlijk zacht, als lekker borreltje of gewoon...' },
-  { name: 'Hein van den brink', when: '7 maanden geleden', text: 'Lekkerste limoncello van Utereg! Ik hou al van limoncello, maar zo zacht als deze heb ik niet eens in Italië gehad!' },
-  { name: 'Lotte Jansen', when: '7 maanden geleden', text: 'Zacht in het keeltje en een smaak waar je u tegen zegt. Lang geleden dat ik zo’n lekkere limoncello heb gedronken! Als ik een limoncello moest aanraden is het deze. Prijs kwaliteit verhouding, die is hier goed, die is hier top!' },
-  { name: 'ouasman', when: '2 maanden geleden', text: 'De siroop gekocht. Deze wordt gemaakt van dezelfde citroenen. Zeer lekker, was erg tevreden. Best duurzaam zo.' },
-  { name: 'margot Nexus2015', when: '5 maanden geleden', text: 'Heerlijke limoncello, echt een aanrader!' },
-  { name: 'Amy', when: '6 maanden geleden', text: 'Lekkerste limoncello ooit! Ik zou het iedereen aanraden.' },
-  { name: 'daan sleijpen', when: 'een maand geleden', text: 'Zalig en echt Utregs... Heerlijke limoncello!' },
-  { name: 'Henk Glaudemans', when: '7 maanden geleden', text: 'Deze limoncello is erg verrassend. Wordt met de hand gemaakt in Utrecht en dat proef je.' },
-  { name: 'Tijmen Vis', when: 'een maand geleden', text: 'Oprecht echt ontzettend goeie limoncello :))' },
-  { name: 'Niek Yra', when: '6 maanden geleden', text: 'Hele fijne zachte limoncello met een prachtige natuurlijke kleur, en óók tof is de focus op duurzaamheid met bonus hun biologische limonade. Doe maar een doosje, van beide!' },
-  { name: 'Tim Pijnenburg', when: 'een maand geleden', text: 'Hele lekkere limoncello, smaakt echt naar limoenen, goed zoet, goed sappig en perfect niveau alcohol, sterk staaltje vakmanschap!' },
-  { name: 'Puck Feitz', when: 'een maand geleden', text: 'Ge wel dig. Geen andere woorden voor. Ik hou niet van limoncello maar dit... echt top! Ik denk vanaf nu alleen maar dit.. echt holy moly' },
-  { name: 'Mick Dingemans', when: 'een maand geleden', text: 'Heerlijke frisse smaak! Aanrader om in je restaurant te schenken!' },
-  { name: 'Laura Henrar', when: '7 maanden geleden', text: 'Wat een heerlijk zachte limoncello! Overwint alle verwachtingen en nog meer. Raad deze likeur zeker aan.' },
-  { name: 'Kyra van Zeeland', when: '2 maanden geleden', text: 'Lekkere frisse limoncello! Als ik nog eens in Utrecht kom, gaat hier zeker een flesje van mee!! De siroop die gemaakt wordt van de overgebleven citroenen is overigens ook echt een aanrader en lekker milieubewust. :)' },
-  { name: 'Puck Roos', when: '2 maanden geleden', text: 'Met Sappie voelt zelfs een regenachtige dag aan als zomer! Heerlijke limoncello, ik kan het iedereen aanraden.' },
+  { name: 'Josefien van Tilburg', when: 'december 2026', text: 'Dit jaar stond er met kerst limoncello van Sappie op tafel. Echt een aanrader!' },
+  { name: 'paul disseldorp', when: 'december 2026', text: 'Verreweg de lekkerste die ik ooit gedronken heb!' },
+  { name: 'Linda', when: 'november 2026', text: 'Heerlijke zoete en frisse limoncello. Lekker uit de vriezer. Dat kan bij deze limoncello van Sappie. Als je van limoncello houdt moet je deze zeker proberen!!' },
+  { name: 'LEF Makelaars', when: 'september 2026', text: 'Team LEF Makelaars drinkt deze zomer écht Utrechtse limoncello (& limoncello spritz); dus wat ons betreft is de zomer nog láng niet voorbij :) Dit overheerlijke drankje is niet alleen een feest om te drinken maar ook om uit te pakken; dankjewel voor alle moeite, voor het snelle en persoonlijke contact en sowieso voor het gezellig zomerse resultaat! ...én het flesje heerlijk verfrissende limo erbij niet te vergeten, wij zijn fan!' },
+  { name: 'Roan Faber', when: 'september 2026', text: 'Het is echt een hele lekkere limoncello. De beste die ik tot nu toe heb gedronken. Leuk ook dat het echt vanuit Utrecht komt.' },
+  { name: 'Nina Dresselhuys', when: 'september 2026', text: 'Zeer lekkere limoncello, zeker aan te raden!!!!!' },
+  { name: 'Dr. de Wit', when: 'augustus 2026', text: 'De limonade is erg lekker 😊' },
+  { name: 'Mike Meijer', when: 'augustus 2026', text: 'Ik heb de siroop nu een paar keer gehad en ik ben er dol op. Vooral lekker met een beetje koolzuurhoudend water. Top mannen!' },
+  { name: 'Casper Bergenhenegouwen', when: 'augustus 2026', text: 'Lekker, goed te nippen en te shotten. Zowel warm als koud smaakvol. Mijn nieuwe favoriet, en dan ook nog eens uit Utreg!!!' },
+  { name: 'Machteld Menkveld', when: 'augustus 2026', text: 'Deze fles werd aangeraden bij de una mas, we hebben dit cadeau gegeven aan vrienden die in Utrecht zijn komen wonen. Super tevens met deze heerlijke limoncello, gaan we zeker vaker halen!' },
+  { name: 'arjen blok', when: 'augustus 2026', text: 'Leuk dat je van die bijpassende citroenglazen hebt, past mooi bij het product' },
+  { name: 'Mik', when: 'augustus 2026', text: 'Попробовал Лимончелло у ребят - очень вкусно, оригинальный букет! Рекомендую, даже лучше чем в Неаполе!' },
+  { name: 'Zindaba Juliet Chongwe', when: 'augustus 2026', text: "It's such a nice taste, easy on the mouth and lovely flavor. Hope to try it again" },
+  { name: 'federico cioci', when: 'augustus 2026', text: 'Limoncello squisito, dal sapore estremamente delicato e raffinato. Davvero fantastico! 👏' },
+  { name: 'niels seriere', when: 'mei 2026', text: 'Ik heb meerdere keren zelf limoncello gemaakt maar deze was echt lekker. Ik heb met de maker gepraat en ik was echt onder de indruk. Hij wist alles en ik ga zeker vaker kopen' },
+  { name: 'Martijn Sterk', when: 'mei 2026', text: 'Smaakt goed, en een leuk lokaal product!' },
+  { name: 'Timothy Davis', when: 'mei 2026', text: "Best limoncello I've had in the Netherlands" },
+  { name: 'Andrea Kenter', when: '2025', text: 'Delicious limoncello, perfectly balanced between tart and fresh. Made in Utrecht of real Amalfi lemons!' },
+  { name: 'Lauren Magcalas', when: 'januari 2026', text: 'Very easy to drink!' },
+  { name: 'nicole el murr', when: '2025', text: 'great limoncello from utrecht!!' },
+  { name: 'Jochem van Iterson', when: 'april 2026', text: 'Deze limoncello is echt top! Lekker fris en goed in balans. Ik raad dit lokale product uit Utrecht zeker aan!' },
+  { name: 'Marco Jonkers', when: 'juni 2026', text: 'De beste limoncello uit de regio!' },
+  { name: 'Evert ten Ham', when: 'mei 2026', text: 'Eindelijk een limoncello, die niet alcoholisch proeft.' },
+  { name: 'Jeffrey de Boer', when: 'juli 2026', text: 'Hadden in een kwartier een fles op. Lekker fris en zacht. Waren er zeer over te spreken.' },
+  { name: 'Algernon Yearwood', when: 'juli 2026', text: 'Vandaag fles open gebroken. Heerlijk bij de bbq! Lekker fris en smaakvol!' },
+  { name: 'Rob Jansen', when: 'juni 2026', text: 'Na jaren zoeken naar een echte goeie limoncello, heb ik er eindelijk een gevonden. Zacht van smaak, een mooie balans van zoet en zuur!' },
+  { name: 'Vera ten', when: '2025', text: 'Limoncello gemaakt van echte Amalfi citroenen, erg lekker!' },
+  { name: 'Theo van den Broek', when: '2025', text: 'Deze is de moeite wel waard' },
+  { name: 'Jacobien Taheij', when: '2025', text: 'Heerlijke, unieke smaak!' },
+  { name: 'Hester Schneider', when: '2025', text: 'Boem! Wat een smaakexplosie' },
+  { name: 'Cami Tak', when: '2025', text: 'Dit noem ik nou genieten' },
+  { name: 'tygo nieuwveen', when: 'juni 2026', text: 'Vorige week ontkurkt toen het erg warm was en ik was blij verrast! Hij is erg fris en zoet! Erg lekker als die ijskoud gedronken wordt.' },
+  { name: 'Chris Overduin', when: 'mei 2026', text: 'Ambachtelijk en puur, precies hoe limoncello hoort te zijn.' },
+  { name: 'Felix Maas', when: '2025', text: 'Heerlijke Limoncello, heb er al een hoop glaasjes van op!' },
+  { name: 'Norine El Ghazi', when: 'januari 2026', text: 'Lekker drankje, niets meer aan doen!' },
+  { name: 'Lynke Hemstra', when: '2025', text: 'Hele lekkere limoncello, echt een aanrader!' },
+  { name: 'Josephine W', when: '2025', text: 'Heerlijk zachte, lokaal geproduceerde limoncello die het beste smaakt als je hem ijskoud drinkt. Ook origineel om cadeau te geven!' },
+  { name: 'Wendy Disseldorp', when: '2025', text: 'Mooie smaak, Sappie limoncello! Zacht, vol, tintelend.' },
+  { name: 'Josephine Hilberink', when: '2025', text: 'Mijn favoriete limoncello-merk! :)' },
+  { name: 'Muriël Maas', when: 'januari 2026', text: 'Heerlijk! Ik heb gelijk zin in de zomer!' },
+  { name: 'Diederik Roest', when: '2025', text: 'Echte handgemaakte limoncello, met een heerlijke, complexe smaak! En dat lokaal en met passie geproduceerd.' },
+  { name: 'Max Nierkes', when: 'januari 2026', text: 'Ontzettend lekkere limoncello, het brandt niet en heerlijk om te nippen' },
+  { name: 'Joris Liesveld', when: '2025', text: 'Erg lekkere en stroperige limoncello. Ook leuk dat het echt in Utrecht gemaakt wordt.' },
+  { name: 'Iris Dijksman', when: '2025', text: 'Heerlijke limoncello van Utrechtse bodem. Je proeft dat het handgemaakt is! Enorm lekker.' },
+  { name: 'Yoshua Meeuwenoord', when: '2025', text: 'Heerlijk, nog nooit zulke lekkere limoncello gedronken' },
+  { name: 'Gert-Jan van de Veen', when: '2025', text: 'Nog niet eerder zo’n lekkere limoncello gedronken. Je moet er nu nog wel even voor naar het mooie "Utereg" rijden, maar dat is het zeker waard.' },
+  { name: 'Niek van Engelen', when: '2025', text: 'Ik heb wel eens eerder limoncello gehad, maar dit slaat alles. Maar serieus, echt heerlijke limoncello. Drinkt heerlijk zacht, als lekker borreltje of gewoon een shotje. Het is een super limoncello, ambachtelijk gemaakt van met de hand geplukte Italiaanse citroenen.' },
+  { name: 'Hein van den brink', when: '2025', text: 'Lekkerste limoncello van Utereg! Ik hou al van limoncello, maar zo zacht als deze heb ik niet eens in Italië gehad!' },
+  { name: 'Lotte Jansen', when: '2025', text: 'Zacht in het keeltje en een smaak waar je u tegen zegt. Lang geleden dat ik zo’n lekkere limoncello heb gedronken! Als ik een limoncello moest aanraden is het deze. Prijs kwaliteit verhouding, die is hier goed, die is hier top!' },
+  { name: 'ouasman', when: 'mei 2026', text: 'De siroop gekocht. Deze wordt gemaakt van dezelfde citroenen. Zeer lekker, was erg tevreden. Best duurzaam zo.' },
+  { name: 'margot Nexus2015', when: 'januari 2026', text: 'Heerlijke limoncello, echt een aanrader!' },
+  { name: 'Amy', when: '2025', text: 'Lekkerste limoncello ooit! Ik zou het iedereen aanraden.' },
+  { name: 'daan sleijpen', when: 'mei 2026', text: 'Zalig en echt Utregs... Heerlijke limoncello!' },
+  { name: 'Henk Glaudemans', when: '2025', text: 'Deze limoncello is erg verrassend. Wordt met de hand gemaakt in Utrecht en dat proef je.' },
+  { name: 'Tijmen Vis', when: 'mei 2026', text: 'Oprecht echt ontzettend goeie limoncello :))' },
+  { name: 'Niek Yra', when: 'januari 2026', text: 'Hele fijne zachte limoncello met een prachtige natuurlijke kleur, en óók tof is de focus op duurzaamheid met bonus hun biologische limonade. Doe maar een doosje, van beide!' },
+  { name: 'Tim Pijnenburg', when: 'mei 2026', text: 'Hele lekkere limoncello, smaakt echt naar limoenen, goed zoet, goed sappig en perfect niveau alcohol, sterk staaltje vakmanschap!' },
+  { name: 'Puck Feitz', when: 'mei 2026', text: 'Ge wel dig. Geen andere woorden voor. Ik hou niet van limoncello maar dit... echt top! Ik denk vanaf nu alleen maar dit.. echt holy moly' },
+  { name: 'Mick Dingemans', when: 'juni 2026', text: 'Heerlijke frisse smaak! Aanrader om in je restaurant te schenken!' },
+  { name: 'Laura Henrar', when: '2025', text: 'Wat een heerlijk zachte limoncello! Overwint alle verwachtingen en nog meer. Raad deze likeur zeker aan.' },
+  { name: 'Kyra van Zeeland', when: 'mei 2026', text: 'Lekkere frisse limoncello! Als ik nog eens in Utrecht kom, gaat hier zeker een flesje van mee!! De siroop die gemaakt wordt van de overgebleven citroenen is overigens ook echt een aanrader en lekker milieubewust. :)' },
+  { name: 'Puck Roos', when: 'mei 2026', text: 'Met Sappie voelt zelfs een regenachtige dag aan als zomer! Heerlijke limoncello, ik kan het iedereen aanraden.' },
+  { name: 'Christina Petrou', when: 'september 2026', text: 'Such a good limoncello, amazing flavour and high percentage!!' },
+  { name: 'Davide Viscardi', when: 'juli 2026', text: 'Il sapore di Amalfi in Olanda senza accorgersi di lasciare l\'Italia. Perfetto da bere da solo o per creare altri drink (Limoncello Spritz é la cosa migliore!) Se passate a Utrecht e vi piacciono i drink, questa é una sosta obbligatoria!' },
+  { name: 'bleeg deegrol', when: '2025', text: 'Lekker jochie!' },
 ];
 
 const REVIEWS = RAW_REVIEWS.map((r, i) => ({
@@ -108,7 +117,9 @@ function PageHead() {
       <span className="ph__eyebrow">Reviews</span>
       <h1 className="ph__title ph__title--big">Wat vindt men van <span className={`ph__mark ${markColor}`}>Sappie?</span></h1>
       <p className="ph__body">
-        Op onze Google pagina hebben we meer dan 60 reviews van 5 sterren!
+        Op onze{' '}
+        <a href="https://g.page/r/CbZKNCG-3TEgEBE" target="_blank" rel="noreferrer" className="wc-link">Google-pagina</a>{' '}
+        hebben we 70 reviews van 5 sterren!
         Hieronder staan ze allemaal weergegeven.
       </p>
     </header>
@@ -269,27 +280,60 @@ function useWallThemeFix(wallRef, visibleList) {
       raf = requestAnimationFrame(() => {
         const cards = Array.from(wall.querySelectorAll('[data-idx]'));
         if (cards.length < 2) return;
-        const cols = new Map();
-        cards.forEach((el) => {
-          const idx = Number(el.dataset.idx);
-          const left = Math.round(el.getBoundingClientRect().left);
-          if (!cols.has(left)) cols.set(left, []);
-          cols.get(left).push(idx);
+        const pos = cards.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { idx: Number(el.dataset.idx), left: Math.round(r.left), top: r.top, bottom: r.bottom };
+        }).sort((x, y) => x.idx - y.idx);
+        const kolommen = [...new Set(pos.map((p) => p.left))].sort((x, y) => x - y);
+        // Buren: de kaart direct erboven en eronder, en de kaarten ernaast
+        // die op dezelfde hoogte staan. Die krijgen nooit dezelfde kleur.
+        // De kaart twee plekken erboven liever ook niet.
+        const buren = pos.map((p) => {
+          const k = kolommen.indexOf(p.left);
+          const kolom = pos.filter((q) => q.left === p.left);
+          const boven = kolom.filter((q) => q.bottom <= p.top + 1).sort((x, y) => y.bottom - x.bottom);
+          const onder = kolom.filter((q) => q.top >= p.bottom - 1).sort((x, y) => x.top - y.top);
+          const naast = pos.filter((q) => q.idx !== p.idx && Math.abs(kolommen.indexOf(q.left) - k) === 1 && q.top < p.bottom && q.bottom > p.top);
+          return {
+            hard: [boven[0], onder[0], ...naast].filter(Boolean).map((q) => q.idx),
+            zacht: [boven[1], onder[1]].filter(Boolean).map((q) => q.idx),
+          };
         });
         setThemes((prev) => {
+          // Kaarten op volgorde inkleuren; loopt een kaart vast, dan een stap terug.
+          // Crème lijkt op de achtergrond: alleen als niets anders past.
+          const volgorde = pos.map((p) => p.idx);
           const next = [...prev];
-          let changed = false;
-          cols.forEach((indices) => {
-            for (let k = 1; k < indices.length; k++) {
-              const cur = indices[k];
-              const above = indices[k - 1];
-              if (next[cur] === next[above]) {
-                const avoid = new Set([next[above], next[indices[k - 2]]]);
-                next[cur] = THEMES.find((t) => !avoid.has(t)) || THEMES.find((t) => t !== next[above]);
-                changed = true;
-              }
+          const telling = {};
+          const kandidaten = (idx) => {
+            const { hard, zacht } = buren[volgorde.indexOf(idx)];
+            const bezet = new Set(hard.map((j) => next[j]).filter(Boolean));
+            const liever = new Set(zacht.map((j) => next[j]).filter(Boolean));
+            const vrij = PALET.filter((t) => !bezet.has(t));
+            const score = (t) => (t === 'creme' ? 1000 : 0) + (liever.has(t) ? 100 : 0) + (telling[t] || 0);
+            return vrij.sort((x, y) => score(x) - score(y));
+          };
+          volgorde.forEach((idx) => { next[idx] = undefined; });
+          const opties = [];
+          let i = 0;
+          let stappen = 0;
+          while (i < volgorde.length && i >= 0 && stappen < 5000) {
+            stappen += 1;
+            const idx = volgorde[i];
+            if (!opties[i]) opties[i] = kandidaten(idx);
+            const keuze = opties[i].shift();
+            if (keuze) {
+              next[idx] = keuze;
+              telling[keuze] = (telling[keuze] || 0) + 1;
+              i += 1;
+            } else {
+              opties[i] = undefined;
+              i -= 1;
+              if (i >= 0) { telling[next[volgorde[i]]] -= 1; next[volgorde[i]] = undefined; }
             }
-          });
+          }
+          if (i < volgorde.length) return prev;
+          const changed = next.some((t, j) => t !== prev[j]);
           return changed ? next : prev;
         });
       });
@@ -297,7 +341,12 @@ function useWallThemeFix(wallRef, visibleList) {
     fix();
     const ro = new ResizeObserver(fix);
     ro.observe(wall);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+    // Kaarten stellen hun hoogte in het raster pas later in (style: grid-row-end),
+    // en het lettertype laadt later: na elke verschuiving opnieuw controleren.
+    const mo = new MutationObserver(fix);
+    mo.observe(wall, { subtree: true, attributes: true, attributeFilter: ['style'] });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); mo.disconnect(); };
   }, [visibleList.length]);
 
   return themes;
@@ -306,7 +355,7 @@ function useWallThemeFix(wallRef, visibleList) {
 export default function Reviews() {
   usePageMeta({
     title: 'Reviews | Sappie Limoncello',
-    description: 'Hier lees je wat klanten van onze limoncello vinden, met meer dan 60 vijfsterrenreviews van onze Google-pagina.',
+    description: 'Hier lees je wat klanten van onze limoncello vinden, met 70 vijfsterrenreviews van onze Google-pagina.',
     path: '/reviews/',
   });
   const [open, setOpen] = useState(null);
